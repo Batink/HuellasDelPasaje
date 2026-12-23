@@ -1,6 +1,6 @@
 import { Link } from 'react-router-dom'
 import MainNav from '../MainNav/MainNav.jsx'
-import logoUrl from '../../assets/images/logo1.svg'
+import logoUrl from '../../assets/images/logo-huellas-del-pasaje.svg'
 import './SiteHeader.css'
 
 export default function SiteHeader() {

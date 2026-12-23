@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 import { NavLink } from 'react-router-dom'
 import SearchBox from '../SearchBox/SearchBox.jsx'
+import iconUrl from '../../assets/images/icono-huellas.svg'
 import { navMenus } from '../../data/navigation.mock.js'
 import './MainNav.css'
 
@@ -115,8 +116,8 @@ export default function MainNav() {
                   aria-controls={submenuId(menu.id)}
                   onClick={() => toggleMenu(menu.id)}
                 >
-                  {menu.label}
                   <ChevronIcon />
+                  {menu.label}
                 </button>
 
                 <ul id={submenuId(menu.id)} className="main-nav__submenu" role="list" hidden={!isOpen}>
@@ -134,7 +135,15 @@ export default function MainNav() {
           })}
         </ul>
 
-        <SearchBox />
+        <div className="main-nav__tools">
+          {/* TODO: abrir la búsqueda avanzada cuando exista. */}
+          <button type="button" className="main-nav__link">
+            Búsqueda avanzada
+          </button>
+          <SearchBox />
+          {/* TODO: icono de usuario; convertir en botón cuando se defina su función. */}
+          <img className="main-nav__icon" src={iconUrl} alt="" width="37" height="34" />
+        </div>
       </div>
     </nav>
   )

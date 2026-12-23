@@ -1,11 +1,11 @@
-// TODO: reemplazar por las colecciones reales (y sus ilustraciones SVG finales).
-import kulturaHipHop from '../assets/images/categories/kultura.svg'
-import industriaMusical from '../assets/images/categories/cassette.svg'
-import culturaBBoy from '../assets/images/categories/bboy.svg'
-import culturaGraffiti from '../assets/images/categories/graff.svg'
+// TODO: reemplazar por las colecciones reales.
+import khhKalimba from '../assets/images/categories/khh-kalimba.webp'
+import industriaMusical from '../assets/images/categories/industria-musical.webp'
+import culturaBBoy from '../assets/images/categories/cultura-b-boy.webp'
+import culturaGraffiti from '../assets/images/categories/cultura-graffiti.webp'
 
 export const categories = [
-  { id: 'kultura-hip-hop', name: 'Kultura Hip Hop', imageSrc: kulturaHipHop },
+  { id: 'khh-kalimba', name: 'KHH / Kalimba', imageSrc: khhKalimba },
   { id: 'industria-musical', name: 'Industria Musical', imageSrc: industriaMusical },
   { id: 'cultura-b-boy', name: 'Cultura B-Boy', imageSrc: culturaBBoy },
   { id: 'cultura-graffiti', name: 'Cultura Graffiti', imageSrc: culturaGraffiti },

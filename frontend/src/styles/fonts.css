@@ -1,40 +1,49 @@
 /*
- * Fuentes locales. Los archivos NO están versionados: copia los .woff2
- * a frontend/public/fonts/ con estos nombres exactos (ver public/fonts/README.md).
- * Mientras no existan, se usa el fallback de --font-sans.
+ * Fuentes locales, versionadas en frontend/public/fonts/ con estos
+ * nombres exactos (ver public/fonts/README.md).
+ * Si alguna no carga, se usa el fallback de --font-sans.
  *
- * Satoshi, pesos según el diseño:
- *   Regular → navegación · Medium → párrafo y títulos de tarjeta
- *   Bold → "Colecciones destacadas" (versión sans) · Black → título principal
- * Graffiti → página activa en la navbar, "(1984-2008)" y "Colecciones destacadas" (versión graffiti)
+ * Switzer, pesos según el diseño:
+ *   Light → buscador, fechas y textos del footer · Regular → navegación y textos
+ *   Bold → página activa, destacados y correo · Black → títulos, etiquetas y "Ver todo"
+ *   Medium → no está en el diseño; lo usan el botón "Menú", el skip-link y la página 404
+ * Graffiti (Bomber Urban) → "(1984-2008)", "el material", "Mostrar más", flechas y franja
  */
 @font-face {
-  font-family: 'Satoshi';
-  src: url('/fonts/Satoshi-Regular.woff2') format('woff2');
+  font-family: 'Switzer';
+  src: url('/fonts/Switzer-Light.woff2') format('woff2');
+  font-weight: 300;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Switzer';
+  src: url('/fonts/Switzer-Regular.woff2') format('woff2');
   font-weight: 400;
   font-style: normal;
   font-display: swap;
 }
 
 @font-face {
-  font-family: 'Satoshi';
-  src: url('/fonts/Satoshi-Medium.woff2') format('woff2');
+  font-family: 'Switzer';
+  src: url('/fonts/Switzer-Medium.woff2') format('woff2');
   font-weight: 500;
   font-style: normal;
   font-display: swap;
 }
 
 @font-face {
-  font-family: 'Satoshi';
-  src: url('/fonts/Satoshi-Bold.woff2') format('woff2');
+  font-family: 'Switzer';
+  src: url('/fonts/Switzer-Bold.woff2') format('woff2');
   font-weight: 700;
   font-style: normal;
   font-display: swap;
 }
 
 @font-face {
-  font-family: 'Satoshi';
-  src: url('/fonts/Satoshi-Black.woff2') format('woff2');
+  font-family: 'Switzer';
+  src: url('/fonts/Switzer-Black.woff2') format('woff2');
   font-weight: 900;
   font-style: normal;
   font-display: swap;
