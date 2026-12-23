@@ -1,15 +1,17 @@
 import Hero from '../../components/Hero/Hero.jsx'
 import MarqueeBand from '../../components/MarqueeBand/MarqueeBand.jsx'
 import CategoryGrid from '../../components/CategoryGrid/CategoryGrid.jsx'
-// TODO: reemplazar por la ilustración final (SVG) conservando el nombre del archivo.
-import illustrationUrl from '../../assets/images/huellashero.svg'
+import DiscoverBanner from '../../components/DiscoverBanner/DiscoverBanner.jsx'
+import ArchiveSection from '../../components/ArchiveSection/ArchiveSection.jsx'
+import heroImageUrl from '../../assets/images/composicion-hero.webp'
+import discoverImageUrl from '../../assets/images/composicion-descubre.webp'
 import { categories } from '../../data/categories.mock.js'
-import './HomePage.css'
+import { archiveSections } from '../../data/archive.mock.js'
 
 const HERO_TITLE_LINES = ['Archivo visual', 'de los comienzos', 'del hip hop chileno']
 
 const HERO_DESCRIPTION =
-  "Huellas del pasaje es un sitio que busca recopilar hasta los archivos más inéditos del hip hop Chileno. Flayers de los primeros eventos, cassettes de artistas underground de los 90's, fotografías de tocatas, hasta las míticas revistas hip hoperas. ¡Todo en una sola página!, una colección virtual de libre visualización. Para todo el que vivió el auge de la cultura le parecerá nostálgico pero para los jóvenes será un verdadero descubrimiento del pasado."
+  '**Huellas del Pasaje** es un sitio que busca recopilar hasta los archivos más inéditos del hip hop chileno. Flyers de los primeros eventos, cassettes de artistas underground de los 90, fotografías de tocatas, hasta las míticas revistas hip hoperas. **¡Todo en una sola página!** Un viaje nostálgico para quienes vivieron el auge de esta cultura y un verdadero descubrimiento para las nuevas generaciones.'
 
 const MARQUEE_ITEMS = [
   { id: 'sans', text: 'Colecciones destacadas', variant: 'sans' },
@@ -23,8 +25,8 @@ export default function HomePage() {
         titleLines={HERO_TITLE_LINES}
         dateRange="(1984-2008)"
         description={HERO_DESCRIPTION}
-        illustrationSrc={illustrationUrl}
-        illustrationAlt="Personaje con capucha y lentes revisando una caja de discos, junto a una radiocasetera y un televisor"
+        illustrationSrc={heroImageUrl}
+        illustrationAlt="Collage: el personaje de Huellas del Pasaje revisa una caja de discos frente a una foto del público de una tocata y otra de una micro con graffiti"
       />
 
       <section aria-labelledby="colecciones-titulo">
@@ -35,9 +37,20 @@ export default function HomePage() {
         <CategoryGrid categories={categories} />
       </section>
 
-      <section className="home-pending">
-        {/* TODO: área oscura sin contenido definido en el diseño. */}
-      </section>
+      {/* TODO: "Ver todo" debe llevar a la página del archivo completo cuando exista. */}
+      <DiscoverBanner
+        title="Descubre todo"
+        graffitiTitle="el material"
+        description="Más de 200 archivos del hip hop chileno reunidos en un solo lugar. Explora, descubre y revive la historia a través de flyers, fotografías, cassettes y mucho más."
+        ctaLabel="Ver todo"
+        ctaHref="#fotografias"
+        imageSrc={discoverImageUrl}
+        imageAlt="Collage: el personaje de Huellas del Pasaje de espaldas frente a un muro con graffiti, junto a una foto grupal, un flyer y un jockey rojo"
+      />
+
+      {archiveSections.map((section) => (
+        <ArchiveSection key={section.id} {...section} />
+      ))}
     </>
   )
 }

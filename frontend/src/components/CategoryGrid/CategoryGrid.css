@@ -1,12 +1,9 @@
 .category-grid {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
-  /* Sin esto las filas se estiran hasta llenar el min-height */
-  align-content: start;
-  gap: clamp(0.75rem, 1.2vw, 1.1rem) clamp(2px, 0.5vw, 7px);
-  /* 520 px a 1440 px */
-  min-height: var(--h-collections);
-  padding: clamp(1.5rem, 4.2vw, 3.75rem) var(--gutter-inset) clamp(1.5rem, 6vw, 5rem);
+  align-items: end;
+  gap: clamp(1.25rem, 2vw, 1.75rem) clamp(0.75rem, 1.69vw, 1.5rem);
+  padding: clamp(1.75rem, 4.17vw, 3.75rem) var(--gutter) clamp(2.75rem, 5.63vw, 5.0625rem);
   background: var(--color-white);
 }
 
@@ -14,6 +11,5 @@
 @media (max-width: 56rem) {
   .category-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    min-height: 0;
   }
 }

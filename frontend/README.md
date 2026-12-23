@@ -23,16 +23,17 @@ npm run lint       # oxlint (linter de la plantilla de Vite)
 
 ```
 frontend/
-├── public/fonts/            # .woff2 de Satoshi (incluidos) y Graffiti (pendiente, ver su README)
+├── public/fonts/            # .woff2 de Switzer y Graffiti (ver su README)
 └── src/
     ├── main.jsx             # punto de entrada
     ├── App.jsx              # BrowserRouter + rutas (/ y 404)
     ├── layouts/MainLayout/  # skip-link + header + <main> + footer
     ├── pages/               # HomePage, NotFoundPage
-    ├── components/          # SiteHeader, MainNav, SearchBox, Hero, MarqueeBand,
-    │                        # CategoryGrid, CategoryCard, SiteFooter
-    ├── data/                # datos mock (colecciones, menús de navegación)
-    ├── assets/images/       # logo y placeholders de ilustraciones
+    ├── components/          # SiteHeader, MainNav, SearchBox, Hero, MarqueeBand, CategoryGrid,
+    │                        # CategoryCard, DiscoverBanner, ArchiveSection, ArchiveCard,
+    │                        # RichText, SiteFooter
+    ├── data/                # datos mock (colecciones, archivos, menús y footer)
+    ├── assets/images/       # logo, ilustraciones y fotos
     └── styles/              # tokens, fuentes, reset y estilos globales
 ```
 
@@ -46,57 +47,49 @@ Los tokens están en [`src/styles/tokens.css`](src/styles/tokens.css). La refere
 | ----------------- | --------- |
 | `--color-ink`     | `#1d1d1b` |
 | `--color-red`     | `#e71820` |
-| `--color-line`    | `#bbbbb9` |
+| `--color-surface` | `#e8e8e8` |
 
 **Alturas de sección** (a 1440 px valen exactamente la medida del diseño):
 
-| Sección                       | Token             | Altura  |
-| ----------------------------- | ----------------- | ------- |
-| Header                        | `--h-header`      | 100 px  |
-| Navbar                        | `--h-nav`         | 50 px   |
-| Hero (barra roja)             | `--h-hero`        | 540 px  |
-| Franja negra (marquee)        | `--h-band`        | 90 px   |
-| Colecciones (fondo blanco)    | `--h-collections` | 520 px  |
-| Área oscura                   | `--h-pending`     | 1250 px |
-| Footer                        | `--h-footer`      | 455 px  |
+| Sección                      | Cómo se define                         | Altura  |
+| ---------------------------- | -------------------------------------- | ------- |
+| Header                       | `--h-header`                           | 100 px  |
+| Navbar                       | `--h-nav`                              | 80 px   |
+| Hero                         | `--h-hero`                             | 490 px  |
+| Franja negra (marquee)       | `--h-band`                             | 85 px   |
+| Colecciones + "Descubre todo" | por su contenido                      | ~1045 px |
+| Cada sección de archivo      | por su contenido                       | ~692 px |
+| Footer                       | `--h-footer`                           | 410 px  |
 
 Por debajo de 1440 px las alturas y tamaños de texto escalan con el ancho; por encima se detienen en la medida de
 referencia y el contenido se centra en un máximo de 90rem. Para cambiar una medida, edita su token.
 
 **Tipografía:**
-- Satoshi: Regular (navegación), Medium (párrafo y títulos de tarjeta), Bold ("Colecciones destacadas" versión sans), Black (título principal; token `--fw-display`).
-- Graffiti: página activa en la navbar (`aria-current="page"`), "(1984-2008)" y "Colecciones destacadas" versión graffiti.
+- Switzer: Light, Regular, Bold y Black. Graffiti es Bomber Urban. El uso de cada peso está en [`public/fonts/README.md`](public/fonts/README.md).
+- Los tamaños son los tokens `--fs-*`; cada uno indica en un comentario su valor a 1440 px.
 
 **Responsive:** el diseño original solo existe en desktop; el comportamiento compacto es una inferencia.
-Bajo `56rem` (896 px) la navegación colapsa en un botón "Menú", el hero se apila y las colecciones pasan a 2 columnas.
+Bajo `72rem` (1152 px) la navegación colapsa en un botón "Menú"; bajo `56rem` (896 px) el hero y el banner se apilan,
+y las colecciones y el footer pasan a 2 columnas.
+
+**Carruseles:** `ArchiveSection` usa desplazamiento nativo con `scroll-snap`; las flechas avanzan una tarjeta y se ocultan
+al llegar a un extremo. La última tarjeta es un acceso a "Mostrar más".
 
 **Marquee:** `MarqueeBand` es CSS puro (sin dependencias). Se pausa al pasar el mouse, se desactiva con
 `prefers-reduced-motion` y su texto va en `aria-hidden` (la sección tiene un `h2` accesible oculto). Velocidad:
 `--marquee-duration` (60 s por vuelta por defecto).
 
-## Reemplazar los placeholders
+## Contenido
 
-- **Tipografía Graffiti:** copia `Graffiti.woff2` a `public/fonts/` (ver [`public/fonts/README.md`](public/fonts/README.md)). Satoshi ya está incluida.
-- **Ilustraciones** (en `src/assets/images/`): reemplaza el contenido de cada archivo conservando su nombre y no hay que tocar código.
-- **Logo:** el header ya usa el logo final `logo1.svg`. `logo.svg` y `biblio.svg` están en el repo pero hoy no se usan.
-
-| Archivo                                            | Dónde se usa                | Proporción de referencia |
-| -------------------------------------------------- | --------------------------- | ------------------------ |
-| `hero-illustration-placeholder.svg`                | Hero                        | ~535 × 363 px            |
-| `footer-illustration-placeholder.svg`              | Footer                      | ~271 × 337 px            |
-| `categories/kultura-hip-hop-placeholder.svg`       | Tarjeta Kultura Hip Hop     | cuadrada                 |
-| `categories/industria-musical-placeholder.svg`     | Tarjeta Industria Musical   | cuadrada                 |
-| `categories/cultura-b-boy-placeholder.svg`         | Tarjeta Cultura B-Boy       | cuadrada                 |
-| `categories/cultura-graffiti-placeholder.svg`      | Tarjeta Cultura Graffiti    | cuadrada                 |
-
-Si cambia la proporción de un SVG, ajusta los atributos `width`/`height` de su `<img>` (evitan saltos de layout).
-Para los SVG de Illustrator convierte los textos a contornos y exporta con "Atributos de presentación".
+- **Tarjetas de archivo:** se editan en `src/data/archive.mock.js`. En las descripciones, `**texto**` se muestra en negrita.
+- **Imágenes:** están en `src/assets/images/` como WebP al doble de su tamaño en pantalla (640 px las cuadradas, 1284 px las
+  composiciones). Conviene exportar las nuevas igual: los originales pesan hasta 4 MB.
+- Las fotos de `archive/` se recortaron del mockup; hay que reemplazarlas por los originales.
 
 ## Pendientes conocidos
 
 - Los submenús de la navegación abren y cierran, pero sus opciones aún no hacen nada (mock en `src/data/navigation.mock.js`).
-- El buscador no tiene lógica (`SearchBox.jsx`).
-- Las tarjetas de colección aún no son enlaces.
-- El filtro de años no está en esta versión; irá en otras páginas.
-- El área oscura bajo las colecciones y el resto del contenido del footer no tienen diseño definido.
-- Las ilustraciones (hero, footer y tarjetas) son placeholders.
+- El buscador, "Búsqueda avanzada" y "Mostrar más" no tienen lógica; "Ver todo" baja a la sección Fotografías.
+- Las tarjetas de colección y de archivo aún no son enlaces.
+- "Sobre nosotros", "Preguntas frecuentes" y "Recortes de prensa" aún no tienen página.
+- El icono de usuario junto al buscador aún no hace nada: falta definir su función.

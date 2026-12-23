@@ -17,7 +17,7 @@
   display: block;
 }
 
-/* logo1.svg mide ~137 x 65 px (el tamaño del mockup) sobre una franja de 100 px a 1440 px */
+/* 138 x 65 px sobre una franja de 100 px a 1440 px */
 .site-header__logo {
   width: auto;
   height: clamp(2.5rem, 4.54vw, 4.0875rem);

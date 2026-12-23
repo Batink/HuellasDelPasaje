@@ -2,9 +2,9 @@
   display: flex;
   align-items: center;
   gap: var(--space-2);
-  width: 100%;
-  max-width: clamp(11rem, 19.25vw, 17.3rem);
-  padding: 0.2rem 0.4rem 0.2rem 0.9rem;
+  width: clamp(11rem, 19.17vw, 17.25rem); /* 276 px a 1440 px */
+  min-width: 0;
+  padding: 0 0.5rem 0 1.0625rem;
   border-radius: var(--radius-pill);
   background: var(--color-white);
   color: var(--color-ink);
@@ -16,7 +16,8 @@
   padding: 0.15rem 0;
   border: 0;
   background: transparent;
-  font-size: var(--fs-nav);
+  font-size: var(--fs-small);
+  font-weight: var(--fw-light);
   /* El foco se muestra en el contenedor (:focus-within) */
   outline: none;
 }

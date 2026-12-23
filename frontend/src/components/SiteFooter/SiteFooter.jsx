@@ -1,18 +1,48 @@
-// TODO: reemplazar por la ilustración final (SVG) conservando el nombre del archivo.
-import illustrationUrl from '../../assets/images/huellasfooter.svg'
+import logoUrl from '../../assets/images/logo-huellas-del-pasaje.svg'
+import characterUrl from '../../assets/images/huellas-apoyado.svg'
+import { footerColumns } from '../../data/navigation.mock.js'
 import './SiteFooter.css'
+
+const CONTACT_EMAIL = 'contacto@huellasdelpasaje.cl'
 
 export default function SiteFooter() {
   return (
     <footer className="site-footer">
-      {/* TODO: el resto del contenido del footer aún no está diseñado. */}
-      <img
-        className="site-footer__illustration"
-        src={illustrationUrl}
-        alt="Personaje con capucha apoyado con los brazos cruzados"
-        width="271"
-        height="337"
-      />
+      <div className="site-footer__brand">
+        <img className="site-footer__logo" src={logoUrl} alt="Huellas del Pasaje" width="234" height="112" />
+        <img className="site-footer__character" src={characterUrl} alt="" width="218" height="267" />
+      </div>
+
+      {footerColumns.map((column) => (
+        <div key={column.id}>
+          <h2 className="site-footer__title">{column.title}</h2>
+          <ul className="site-footer__text" role="list">
+            {column.links.map((link) => (
+              <li key={link.id}>
+                {/* TODO: enlazar los que faltan cuando existan sus páginas. */}
+                {link.href ? (
+                  <a className="site-footer__link" href={link.href}>
+                    {link.label}
+                  </a>
+                ) : (
+                  link.label
+                )}
+              </li>
+            ))}
+          </ul>
+        </div>
+      ))}
+
+      <div className="site-footer__contact">
+        <h2 className="site-footer__title">Sé parte de nuestro archivo</h2>
+        <p className="site-footer__text">
+          ¿Tienes flyers, fotografías, cassettes, revistas u otros registros del hip hop chileno entre 1984 y
+          2008? Compártelos con nosotros y ayúdanos a mantener viva esta memoria del hip hop chileno.
+        </p>
+        <a className="site-footer__email" href={`mailto:${CONTACT_EMAIL}`}>
+          {CONTACT_EMAIL}
+        </a>
+      </div>
     </footer>
   )
 }

@@ -1,7 +1,7 @@
 .marquee-band {
   display: flex;
   align-items: center;
-  /* 90 px a 1440 px */
+  /* 85 px a 1440 px */
   min-height: var(--h-band);
   overflow: hidden;
   background: var(--color-ink);
@@ -26,19 +26,20 @@
 
 .marquee-band__item {
   flex: none;
-  padding-inline-end: clamp(1.5rem, 2.2vw, 2rem);
-  font-size: var(--fs-marquee);
+  padding-inline-end: clamp(1.5rem, 2.78vw, 2.5rem);
+  font-size: var(--fs-title);
   line-height: 1;
   text-transform: uppercase;
   white-space: nowrap;
 }
 
 .marquee-band__item--sans {
-  font-weight: var(--fw-bold);
+  font-weight: var(--fw-black);
 }
 
 .marquee-band__item--graffiti {
   font-family: var(--font-graffiti);
+  font-size: calc(var(--fs-title) * 1.18); /* 26 px a 1440 px */
   font-weight: var(--fw-regular);
 }
 

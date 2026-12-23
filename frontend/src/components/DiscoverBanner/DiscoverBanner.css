@@ -1,0 +1,80 @@
+.discover-banner {
+  /* El recuadro sobresale 16 px del margen general a cada lado */
+  padding: 0 max(1rem, calc(var(--gutter) - 1rem)) clamp(3rem, 6.25vw, 5.625rem);
+  background: var(--color-white);
+}
+
+.discover-banner__box {
+  display: grid;
+  grid-template-columns: minmax(0, 642fr) minmax(0, 490fr);
+  column-gap: clamp(1.5rem, 3.47vw, 3.125rem);
+  align-items: center;
+  padding-inline: clamp(1rem, 3.82vw, 3.4375rem) clamp(1rem, 2.6vw, 2.375rem);
+  background: var(--color-surface);
+  box-shadow: 6px 8px 8px rgb(0 0 0 / 0.2);
+}
+
+/* La composición sobresale por arriba y por abajo del recuadro */
+.discover-banner__image {
+  width: 100%;
+  height: auto;
+  margin-block: clamp(-0.9375rem, -1.04vw, -0.5rem) clamp(-2.125rem, -2.36vw, -1rem);
+}
+
+.discover-banner__title {
+  font-size: var(--fs-display);
+  font-weight: var(--fw-black);
+  line-height: 1;
+  text-transform: uppercase;
+}
+
+.discover-banner__title-graffiti {
+  display: block;
+  font-family: var(--font-graffiti);
+  font-size: 1.2em;
+  font-weight: var(--fw-regular);
+}
+
+.discover-banner__description {
+  margin-top: clamp(0.75rem, 1.4vw, 1.25rem);
+  font-size: var(--fs-body);
+  line-height: var(--lh-body);
+}
+
+.discover-banner__cta {
+  display: inline-flex;
+  align-items: center;
+  /* 69 px de alto a 1440 px */
+  min-height: clamp(3rem, 4.79vw, 4.3125rem);
+  margin-top: clamp(1.25rem, 2.6vw, 2.375rem);
+  padding-inline: 0.97em;
+  background: var(--color-red);
+  color: var(--color-white);
+  font-size: var(--fs-cta);
+  font-weight: var(--fw-black);
+  line-height: 1;
+  text-transform: uppercase;
+}
+
+.discover-banner__cta:hover {
+  text-decoration: underline;
+}
+
+/* Compacto: imagen arriba y texto abajo (ver breakpoint en tokens.css) */
+@media (max-width: 56rem) {
+  .discover-banner__box {
+    grid-template-columns: minmax(0, 1fr);
+    justify-items: center;
+    padding-bottom: var(--space-8);
+  }
+
+  .discover-banner__image {
+    max-width: 34rem;
+    margin-bottom: var(--space-4);
+  }
+
+  .discover-banner__text {
+    width: 100%;
+    max-width: 34rem;
+  }
+}
