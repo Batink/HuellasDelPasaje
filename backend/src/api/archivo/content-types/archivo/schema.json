@@ -1,0 +1,33 @@
+{
+  "kind": "collectionType",
+  "collectionName": "archivos",
+  "info": {
+    "singularName": "archivo",
+    "pluralName": "archivos",
+    "displayName": "Archivo",
+    "description": "Pieza del archivo histórico: foto, flyer, material musical o revista."
+  },
+  "options": { "draftAndPublish": true },
+  "attributes": {
+    "nombre": { "type": "string", "required": true },
+    "slug": { "type": "uid", "targetField": "nombre", "required": true },
+    "anio_origen": { "type": "integer", "min": 1900, "max": 2100 },
+    "mes_origen": { "type": "integer", "min": 1, "max": 12 },
+    "dia_origen": { "type": "integer", "min": 1, "max": 31 },
+    "descripcion": { "type": "richtext" },
+    "procedencia": { "type": "string" },
+    "imagen": { "type": "media", "multiple": false, "allowedTypes": ["images"] },
+    "tipo": {
+      "type": "relation",
+      "relation": "manyToOne",
+      "target": "api::tipo.tipo",
+      "inversedBy": "archivos"
+    },
+    "colecciones": {
+      "type": "relation",
+      "relation": "manyToMany",
+      "target": "api::coleccion.coleccion",
+      "inversedBy": "archivos"
+    }
+  }
+}
