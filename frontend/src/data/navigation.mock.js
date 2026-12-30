@@ -6,7 +6,7 @@ export const navItems = [
   { id: 'flyers', label: 'Flyers', href: '/#flyers' },
   { id: 'material-musical', label: 'Material Musical', href: '/#material-musical' },
   { id: 'revistas', label: 'Revistas', href: '/#revistas' },
-  { id: 'recortes-de-prensa', label: 'Recortes de prensa' },
+  { id: 'recortes-de-prensa', label: 'Recortes de prensa', href: '/#recortes-de-prensa' },
 ]
 
 export const footerColumns = [

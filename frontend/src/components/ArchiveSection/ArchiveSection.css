@@ -66,8 +66,7 @@
   text-transform: uppercase;
 }
 
-.archive-section__more:hover,
-.archive-section__end:hover {
+.archive-section__more:hover {
   text-decoration: underline;
   text-decoration-thickness: 2px;
 }
@@ -107,21 +106,32 @@
 }
 
 .archive-section__end {
-  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-4);
   height: 100%;
-  border: 0;
+  padding: var(--space-4);
   border-radius: var(--radius-lg);
   background: var(--end-bg);
   box-shadow: var(--shadow);
   color: var(--color-white);
-  font-family: var(--font-graffiti);
-  font-size: var(--fs-more);
-  text-transform: uppercase;
+  font-size: var(--fs-card-text);
+  text-align: center;
 }
 
-.archive-section__end:focus-visible {
-  outline-color: var(--color-white);
-  outline-offset: -6px;
+/* Carga, error o sección vacía: ocupa el alto de una tarjeta para que la página no salte */
+.archive-section__message {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-4);
+  min-height: calc(var(--card-width) + 11rem);
+  padding-inline: var(--gutter);
+  font-size: var(--fs-card-text);
+  text-align: center;
 }
 
 /* Flechas: dentro de la primera y la última tarjeta visibles, a 30 px del borde inferior de la imagen */

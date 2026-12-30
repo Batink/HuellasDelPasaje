@@ -32,7 +32,10 @@ frontend/
     ├── components/          # SiteHeader, MainNav, SearchBox, Hero, MarqueeBand, CategoryGrid,
     │                        # CategoryCard, DiscoverBanner, ArchiveSection, ArchiveCard,
     │                        # RichText, SiteFooter
-    ├── data/                # datos mock (colecciones, archivos, menús y footer)
+    ├── api/                 # consultas a Strapi
+    ├── hooks/               # carga de datos para los componentes
+    ├── utils/               # funciones auxiliares
+    ├── data/                # secciones de la portada y datos mock (colecciones, menús y footer)
     ├── assets/images/       # logo, ilustraciones y fotos
     └── styles/              # tokens, fuentes, reset y estilos globales
 ```
@@ -77,8 +80,9 @@ flechas), `--radius-md` (imágenes de colecciones) y `--radius-lg` (tarjetas y r
 Bajo `78rem` (1248 px) la navegación colapsa en un botón "Menú"; bajo `56rem` (896 px) el hero y el banner se apilan,
 y las colecciones y el footer pasan a 2 columnas.
 
-**Carruseles:** `ArchiveSection` usa desplazamiento nativo con `scroll-snap`; las flechas avanzan una tarjeta y se ocultan
-al llegar a un extremo. La última tarjeta es un acceso a "Mostrar más".
+**Carruseles:** `ArchiveSection` usa desplazamiento nativo con `scroll-snap`; las flechas avanzan las tarjetas
+visibles (4 en escritorio) y se ocultan al llegar a un extremo. El carrusel recorre todos los archivos de su tipo: los carga
+de a 8 (`BATCH_SIZE` en `src/hooks/useArchiveCarousel.js`) a medida que se acerca al final.
 
 **Marquee:** `MarqueeBand` es CSS puro (sin dependencias). Se pausa al pasar el mouse, se desactiva con
 `prefers-reduced-motion` y su texto va en `aria-hidden` (la sección tiene un `h2` accesible oculto). Velocidad:
@@ -86,14 +90,18 @@ al llegar a un extremo. La última tarjeta es un acceso a "Mostrar más".
 
 ## Contenido
 
-- **Tarjetas de archivo:** se editan en `src/data/archive.mock.js`. En las descripciones, `**texto**` se muestra en negrita.
+- **Tarjetas de archivo:** vienen de Strapi, que debe estar corriendo. Cada carrusel muestra todos los publicados de su tipo:
+  primero los marcados como `destacado` y luego el resto, siempre al azar. El orden es el mismo para todos los visitantes
+  y cambia cada día (`ROTATION_MS` en `src/api/archives.js`). Las secciones se definen en `src/data/archiveSections.js`.
+- **Dirección de Strapi:** `http://127.0.0.1:1337` por defecto. Para cambiarla, copia `.env.example` como `.env`.
 - **Imágenes:** están en `src/assets/images/` como WebP al doble de su tamaño en pantalla (640 px las cuadradas, 1284 px la
   del hero). `composicion-descubre.webp` va a 1632 px y calidad 95 porque su textura pierde detalle con más compresión.
   Los originales pesan hasta 4 MB: conviene reducirlos antes de agregarlos.
-- Las fotos de `archive/` se recortaron del mockup; hay que reemplazarlas por los originales.
+- Las fotos de `archive/` eran del mockup y ya no se usan.
 
 ## Pendientes conocidos
 
-- El buscador, "Búsqueda avanzada", "Iniciar sesión" y "Mostrar más" no tienen lógica; "Ver todo" baja a la sección Fotografías.
+- "Mostrar más" no tiene acción: llevará a la página de cada categoría, que falta diseñar.
+- El buscador, "Búsqueda avanzada" e "Iniciar sesión" no tienen lógica; "Ver todo" baja a la sección Fotografías.
 - Las tarjetas de colección y de archivo aún no son enlaces.
-- "Sobre nosotros", "Preguntas frecuentes" y "Recortes de prensa" aún no tienen página.
+- "Sobre nosotros" y "Preguntas frecuentes" aún no tienen página.

@@ -15,11 +15,11 @@ function ArrowIcon() {
 }
 
 /**
- * Sección de portada con un carrusel horizontal de archivos.
- * El desplazamiento es nativo (táctil, rueda, teclado); las flechas avanzan una tarjeta
- * y solo aparecen cuando queda contenido hacia ese lado.
+ * Carrusel horizontal de archivos.
+ * El desplazamiento es nativo (táctil, rueda, teclado); las flechas avanzan las tarjetas
+ * visibles y solo aparecen cuando queda contenido hacia ese lado. Los archivos se cargan por tandas al avanzar.
  */
-export default function ArchiveSection({ id, title, tag, theme, items }) {
+function ArchiveCarousel({ title, titleId, items, hasMore, moreStatus, onLoadMore }) {
   const scrollerRef = useRef(null)
   const [canScroll, setCanScroll] = useState({ prev: false, next: false })
 
@@ -44,73 +44,159 @@ export default function ArchiveSection({ id, title, tag, theme, items }) {
     }
   }, [items])
 
-  function scrollByCard(direction) {
-    const [first, second] = scrollerRef.current.querySelectorAll('li')
+  // Pide la tanda siguiente cuando queda menos de una pantalla por recorrer.
+  useEffect(() => {
+    if (!hasMore || moreStatus !== 'idle') return
+    const scroller = scrollerRef.current
+
+    function loadNearEnd() {
+      const remaining = scroller.scrollWidth - scroller.clientWidth - scroller.scrollLeft
+      if (remaining < scroller.clientWidth) onLoadMore()
+    }
+
+    loadNearEnd()
+    scroller.addEventListener('scroll', loadNearEnd, { passive: true })
+    return () => scroller.removeEventListener('scroll', loadNearEnd)
+  })
+
+  /** Avanza tantas tarjetas como se ven completas (4 en escritorio). */
+  function scrollByPage(direction) {
+    const scroller = scrollerRef.current
+    const [first, second] = scroller.querySelectorAll('li')
     const step = second ? second.offsetLeft - first.offsetLeft : first.offsetWidth
-    scrollerRef.current.scrollBy({ left: direction * step })
+    const gap = step - first.offsetWidth
+    const visibleWidth = scroller.clientWidth - 2 * first.offsetLeft
+    // El 0,1 absorbe el redondeo a píxeles enteros.
+    const visibleCards = Math.max(1, Math.floor((visibleWidth + gap) / step + 0.1))
+    scroller.scrollBy({ left: direction * visibleCards * step })
   }
 
+  function retry() {
+    // El botón desaparece al reintentar: el foco pasa al carrusel para no perderse.
+    scrollerRef.current.focus({ preventScroll: true })
+    onLoadMore()
+  }
+
+  return (
+    <div className="archive-section__carousel">
+      <div
+        ref={scrollerRef}
+        className="archive-section__scroller"
+        role="group"
+        aria-labelledby={titleId}
+        tabIndex={0}
+      >
+        <ul className="archive-section__list" role="list">
+          {items.map((item) => (
+            <li key={item.id} className="archive-section__item">
+              <ArchiveCard
+                imageSrc={item.imageSrc}
+                tag={item.tag}
+                date={item.date}
+                title={item.title}
+              />
+            </li>
+          ))}
+          {moreStatus !== 'idle' && (
+            <li className="archive-section__item">
+              <div className="archive-section__end" role="status">
+                {moreStatus === 'loading' ? (
+                  <p>Cargando…</p>
+                ) : (
+                  <>
+                    <p>No pudimos cargar más archivos.</p>
+                    <button type="button" className="archive-section__more" onClick={retry}>
+                      Reintentar
+                    </button>
+                  </>
+                )}
+              </div>
+            </li>
+          )}
+        </ul>
+      </div>
+
+      <button
+        type="button"
+        className="archive-section__arrow archive-section__arrow--prev"
+        aria-label={`${title}: anteriores`}
+        hidden={!canScroll.prev}
+        onClick={() => scrollByPage(-1)}
+      >
+        <ArrowIcon />
+      </button>
+      <button
+        type="button"
+        className="archive-section__arrow archive-section__arrow--next"
+        aria-label={`${title}: siguientes`}
+        hidden={!canScroll.next}
+        onClick={() => scrollByPage(1)}
+      >
+        <ArrowIcon />
+      </button>
+    </div>
+  )
+}
+
+/**
+ * Sección de portada: encabezado y carrusel de archivos.
+ * status: 'loading' | 'ready' | 'error'. moreStatus: 'idle' | 'loading' | 'error'.
+ */
+export default function ArchiveSection({
+  id,
+  title,
+  theme,
+  status,
+  items,
+  hasMore,
+  moreStatus,
+  onRetry,
+  onLoadMore,
+}) {
   const titleId = `${id}-titulo`
 
   return (
-    <section id={id} className={`archive-section archive-section--${theme}`} aria-labelledby={titleId}>
+    <section
+      id={id}
+      className={`archive-section archive-section--${theme}`}
+      aria-labelledby={titleId}
+      aria-busy={status === 'loading'}
+    >
       <div className="archive-section__header">
         <h2 id={titleId} className="archive-section__title">
           {title}
         </h2>
-        {/* TODO: llevar a la página de la sección cuando exista. */}
+        {/* TODO: enlazar a la página de la categoría cuando exista. */}
         <button type="button" className="archive-section__more" aria-label={`Mostrar más: ${title}`}>
           Mostrar más
         </button>
       </div>
 
-      <div className="archive-section__carousel">
-        <div
-          ref={scrollerRef}
-          className="archive-section__scroller"
-          role="group"
-          aria-labelledby={titleId}
-          tabIndex={0}
-        >
-          <ul className="archive-section__list" role="list">
-            {items.map((item) => (
-              <li key={item.id} className="archive-section__item">
-                <ArchiveCard
-                  imageSrc={item.imageSrc}
-                  tag={tag}
-                  date={item.date}
-                  description={item.description}
-                />
-              </li>
-            ))}
-            <li className="archive-section__item">
-              {/* TODO: mismo destino que el botón "Mostrar más" del encabezado. */}
-              <button type="button" className="archive-section__end" aria-label={`Mostrar más: ${title}`}>
-                Mostrar más
-              </button>
-            </li>
-          </ul>
+      {status === 'ready' && items.length > 0 ? (
+        <ArchiveCarousel
+          title={title}
+          titleId={titleId}
+          items={items}
+          hasMore={hasMore}
+          moreStatus={moreStatus}
+          onLoadMore={onLoadMore}
+        />
+      ) : (
+        <div className="archive-section__carousel">
+          <div className="archive-section__message" role="status">
+            {status === 'loading' && <p>Cargando archivos…</p>}
+            {status === 'ready' && <p>Aún no hay archivos publicados en esta sección.</p>}
+            {status === 'error' && (
+              <>
+                <p>No pudimos cargar estos archivos.</p>
+                <button type="button" className="archive-section__more" onClick={onRetry}>
+                  Reintentar
+                </button>
+              </>
+            )}
+          </div>
         </div>
-
-        <button
-          type="button"
-          className="archive-section__arrow archive-section__arrow--prev"
-          aria-label={`${title}: anteriores`}
-          hidden={!canScroll.prev}
-          onClick={() => scrollByCard(-1)}
-        >
-          <ArrowIcon />
-        </button>
-        <button
-          type="button"
-          className="archive-section__arrow archive-section__arrow--next"
-          aria-label={`${title}: siguientes`}
-          hidden={!canScroll.next}
-          onClick={() => scrollByCard(1)}
-        >
-          <ArrowIcon />
-        </button>
-      </div>
+      )}
     </section>
   )
 }

@@ -44,8 +44,9 @@
   font-weight: var(--fw-bold);
 }
 
-.archive-card__description {
+.archive-card__title {
   margin-top: clamp(1.125rem, 2.1vw, 1.875rem);
   font-size: var(--fs-card-text);
+  font-weight: var(--fw-regular);
   line-height: 1.05;
 }
