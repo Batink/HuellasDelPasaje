@@ -1,7 +1,7 @@
 .main-nav {
   --focus-color: var(--color-white);
-  padding-inline: var(--gutter);
-  border-block: 2px solid var(--color-white);
+  padding-inline: var(--gutter-nav);
+  border-top: 4px solid var(--color-red);
   background: var(--color-ink);
   color: var(--color-white);
   font-size: var(--fs-nav);
@@ -16,18 +16,14 @@
   align-items: center;
   justify-content: space-between;
   gap: var(--space-6);
-  /* La altura total de la nav (80 px a 1440 px) incluye sus dos líneas */
+  /* La altura total de la nav (80 px a 1440 px) incluye la línea superior */
   min-height: calc(var(--h-nav) - 4px);
 }
 
 .main-nav__list {
   display: flex;
   align-items: center;
-  gap: clamp(0.75rem, 2.36vw, 2.125rem);
-}
-
-.main-nav__item {
-  position: relative;
+  gap: clamp(0.75rem, 1.69vw, 1.5rem); /* 24 px a 1440 px */
 }
 
 .main-nav__link {
@@ -65,11 +61,11 @@
   pointer-events: none;
 }
 
-/* Búsqueda avanzada + buscador + icono */
+/* Buscador + iniciar sesión */
 .main-nav__tools {
   display: flex;
   align-items: center;
-  gap: clamp(0.625rem, 1.25vw, 1.125rem);
+  gap: clamp(0.75rem, 2.08vw, 1.875rem);
   min-width: 0;
 }
 
@@ -79,47 +75,8 @@
   height: auto;
 }
 
-.main-nav__chevron {
-  flex: none;
-  transition: transform 0.15s ease;
-}
-
-.main-nav__trigger[aria-expanded='true'] .main-nav__chevron {
-  transform: rotate(180deg);
-}
-
-/* Submenú (desktop): panel flotante bajo el ítem */
-.main-nav__submenu {
-  position: absolute;
-  top: 100%;
-  left: 0;
-  min-width: 12rem;
-  margin-top: var(--space-2);
-  padding-block: var(--space-2);
-  border: 1px solid var(--color-white);
-  background: var(--color-ink);
-}
-
-.main-nav__option {
-  display: block;
-  width: 100%;
-  padding: 0.6rem 1rem;
-  border: 0;
-  background: none;
-  font-weight: var(--fw-regular);
-  text-align: left;
-}
-
-.main-nav__option:hover {
-  background: var(--color-red);
-}
-
-.main-nav__option:focus-visible {
-  outline-offset: -3px;
-}
-
 /* Compacto: nav colapsada en un botón "Menú" (ver breakpoint en tokens.css) */
-@media (max-width: 72rem) {
+@media (max-width: 78rem) {
   .main-nav__toggle {
     display: inline-flex;
     align-items: center;
@@ -162,14 +119,6 @@
     padding-block: 0.55em;
   }
 
-  .main-nav__submenu {
-    position: static;
-    min-width: 0;
-    margin: 0 0 var(--space-2) 1em;
-    padding-block: 0;
-    border-width: 0 0 0 1px;
-  }
-
   /* Alineado a la izquierda, el rayón centrado se saldría del margen */
   .main-nav__link[aria-current='page']::after {
     left: 0;
@@ -177,14 +126,11 @@
   }
 
   .main-nav__tools {
-    flex-wrap: wrap;
-  }
-
-  .main-nav__tools .main-nav__link {
-    width: 100%;
+    flex-direction: column;
+    align-items: flex-start;
   }
 
   .main-nav .search-box {
-    flex: 1;
+    width: 100%;
   }
 }

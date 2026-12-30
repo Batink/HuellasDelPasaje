@@ -1,8 +1,9 @@
 .archive-section {
-  --card-width: clamp(15rem, 20.49vw, 18.4375rem); /* 295 px a 1440 px */
+  /* Cuatro tarjetas calzan justo entre los márgenes: 281 px a 1440 px (cqw = ancho del carrusel) */
+  --card-width: max(14rem, calc((100cqw - 2 * var(--gutter) - 3 * var(--card-gap)) / 4));
   --card-gap: clamp(0.875rem, 1.69vw, 1.5rem); /* 24 px */
   --arrow-size: 2.8125rem; /* 45 px */
-  padding-block: clamp(1.5rem, 2.43vw, 2.1875rem) clamp(2.5rem, 5.83vw, 5.25rem);
+  padding-block: clamp(2rem, 4.65vw, 4.1875rem) clamp(2.5rem, 5vw, 4.5rem);
   background: var(--section-bg);
   color: var(--section-text);
 }
@@ -14,11 +15,9 @@
   --section-text: var(--color-white);
   --card-bg: var(--color-white);
   --card-text: var(--color-ink);
-  --more-bg: transparent;
-  --more-border: var(--color-white);
+  --more-bg: var(--color-white);
+  --more-text: var(--color-red);
   --end-bg: var(--color-red);
-  --arrow-bg: var(--color-white);
-  --arrow-text: var(--color-red);
 }
 
 .archive-section--red {
@@ -32,10 +31,8 @@
   --card-bg: var(--color-ink);
   --card-text: var(--color-white);
   --more-bg: var(--color-red);
-  --more-border: var(--color-red);
+  --more-text: var(--color-white);
   --end-bg: var(--color-ink);
-  --arrow-bg: var(--color-red);
-  --arrow-text: var(--color-white);
 }
 
 .archive-section__header {
@@ -55,12 +52,14 @@
 }
 
 .archive-section__more {
-  /* 60 px de alto a 1440 px */
-  min-height: clamp(2.75rem, 4.17vw, 3.75rem);
-  padding: 0 0.55em;
-  border: 3px solid var(--more-border);
+  /* 197 x 51 px a 1440 px */
+  min-height: clamp(2.5rem, 3.54vw, 3.1875rem);
+  padding: 0 0.6em;
+  border: 0;
+  border-radius: var(--radius-sm);
   background: var(--more-bg);
-  color: var(--color-white);
+  box-shadow: var(--shadow);
+  color: var(--more-text);
   font-family: var(--font-graffiti);
   font-size: var(--fs-more);
   line-height: 1;
@@ -74,11 +73,15 @@
 }
 
 .archive-section__carousel {
+  container-type: inline-size;
   position: relative;
-  margin-top: clamp(1.25rem, 2.43vw, 2.1875rem);
+  margin-top: clamp(1.25rem, 4.58vw, 4.125rem);
 }
 
 .archive-section__scroller {
+  /* Espacio para que el scroll no recorte la sombra de las tarjetas */
+  margin-bottom: -1rem;
+  padding-bottom: 1rem;
   overflow-x: auto;
   scroll-behavior: smooth;
   scroll-padding-inline: var(--gutter);
@@ -107,7 +110,9 @@
   width: 100%;
   height: 100%;
   border: 0;
+  border-radius: var(--radius-lg);
   background: var(--end-bg);
+  box-shadow: var(--shadow);
   color: var(--color-white);
   font-family: var(--font-graffiti);
   font-size: var(--fs-more);
@@ -119,25 +124,33 @@
   outline-offset: -6px;
 }
 
-/* Flechas: sobre el margen, centradas en la altura de las imágenes */
+/* Flechas: dentro de la primera y la última tarjeta visibles, a 30 px del borde inferior de la imagen */
 .archive-section__arrow {
   position: absolute;
-  top: calc((var(--card-width) - var(--arrow-size)) / 2);
+  top: calc(var(--card-width) - var(--arrow-size) - 1.875rem);
   width: var(--arrow-size);
   height: var(--arrow-size);
   padding: 0;
   border: 0;
-  background: var(--arrow-bg);
-  color: var(--arrow-text);
-  font-family: var(--font-graffiti);
-  font-size: 1.875rem; /* 30 px */
-  line-height: 1;
+  border-radius: var(--radius-sm);
+  background: var(--color-red);
+  box-shadow: var(--shadow);
+  color: var(--color-white);
+}
+
+.archive-section__arrow:not([hidden]) {
+  display: grid;
+  place-items: center;
 }
 
 .archive-section__arrow--prev {
-  left: max(var(--space-2), calc(var(--gutter) - var(--card-gap) - var(--arrow-size)));
+  left: var(--gutter);
+}
+
+.archive-section__arrow--prev svg {
+  transform: scaleX(-1);
 }
 
 .archive-section__arrow--next {
-  right: max(var(--space-2), calc(var(--gutter) - var(--card-gap) - var(--arrow-size)));
+  right: var(--gutter);
 }

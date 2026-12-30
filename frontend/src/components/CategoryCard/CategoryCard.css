@@ -11,5 +11,7 @@
   width: 100%;
   height: auto;
   aspect-ratio: 1 / 1;
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow);
   object-fit: cover;
 }

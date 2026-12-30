@@ -1,24 +1,24 @@
 .discover-banner {
-  /* El recuadro sobresale 16 px del margen general a cada lado */
-  padding: 0 max(1rem, calc(var(--gutter) - 1rem)) clamp(3rem, 6.25vw, 5.625rem);
+  padding: 0 var(--gutter) clamp(3rem, 7.15vw, 6.4375rem);
   background: var(--color-white);
 }
 
 .discover-banner__box {
   display: grid;
-  grid-template-columns: minmax(0, 642fr) minmax(0, 490fr);
-  column-gap: clamp(1.5rem, 3.47vw, 3.125rem);
+  grid-template-columns: minmax(0, 543fr) minmax(0, 448fr);
+  column-gap: clamp(1.5rem, 5.14vw, 4.625rem);
   align-items: center;
-  padding-inline: clamp(1rem, 3.82vw, 3.4375rem) clamp(1rem, 2.6vw, 2.375rem);
+  padding-inline: clamp(1rem, 4.17vw, 3.75rem) clamp(1rem, 4.86vw, 4.375rem);
+  border-radius: var(--radius-lg);
   background: var(--color-surface);
-  box-shadow: 6px 8px 8px rgb(0 0 0 / 0.2);
+  box-shadow: var(--shadow);
 }
 
-/* La composición sobresale por arriba y por abajo del recuadro */
+/* 543 x 440 px a 1440 px; la sombra del personaje sobresale por abajo del recuadro */
 .discover-banner__image {
   width: 100%;
   height: auto;
-  margin-block: clamp(-0.9375rem, -1.04vw, -0.5rem) clamp(-2.125rem, -2.36vw, -1rem);
+  margin-block: clamp(0.75rem, 1.53vw, 1.375rem) clamp(-1rem, -1.11vw, -0.5rem);
 }
 
 .discover-banner__title {
@@ -39,6 +39,7 @@
   margin-top: clamp(0.75rem, 1.4vw, 1.25rem);
   font-size: var(--fs-body);
   line-height: var(--lh-body);
+  text-align: justify;
 }
 
 .discover-banner__cta {
@@ -48,6 +49,8 @@
   min-height: clamp(3rem, 4.79vw, 4.3125rem);
   margin-top: clamp(1.25rem, 2.6vw, 2.375rem);
   padding-inline: 0.97em;
+  border-radius: var(--radius-sm);
+  box-shadow: var(--shadow);
   background: var(--color-red);
   color: var(--color-white);
   font-size: var(--fs-cta);
@@ -71,6 +74,10 @@
   .discover-banner__image {
     max-width: 34rem;
     margin-bottom: var(--space-4);
+  }
+
+  .discover-banner__description {
+    text-align: start;
   }
 
   .discover-banner__text {

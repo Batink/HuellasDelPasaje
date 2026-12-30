@@ -17,8 +17,8 @@ export default function DiscoverBanner({
           className="discover-banner__image"
           src={imageSrc}
           alt={imageAlt}
-          width="1284"
-          height="1034"
+          width="1632"
+          height="1322"
           loading="lazy"
         />
         <div className="discover-banner__text">

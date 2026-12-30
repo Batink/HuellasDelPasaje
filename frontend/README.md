@@ -58,7 +58,7 @@ Los tokens están en [`src/styles/tokens.css`](src/styles/tokens.css). La refere
 | Hero                         | `--h-hero`                             | 490 px  |
 | Franja negra (marquee)       | `--h-band`                             | 85 px   |
 | Colecciones + "Descubre todo" | por su contenido                      | ~1045 px |
-| Cada sección de archivo      | por su contenido                       | ~692 px |
+| Cada sección de archivo      | por su contenido                       | ~713 px |
 | Footer                       | `--h-footer`                           | 410 px  |
 
 Por debajo de 1440 px las alturas y tamaños de texto escalan con el ancho; por encima se detienen en la medida de
@@ -68,8 +68,13 @@ referencia y el contenido se centra en un máximo de 90rem. Para cambiar una med
 - Switzer: Light, Regular, Bold y Black. Graffiti es Bomber Urban. El uso de cada peso está en [`public/fonts/README.md`](public/fonts/README.md).
 - Los tamaños son los tokens `--fs-*`; cada uno indica en un comentario su valor a 1440 px.
 
+**Bordes redondeados:** cuatro tokens, de menor a mayor: `--radius-xs` (etiquetas, buscador, correo), `--radius-sm` (botones y
+flechas), `--radius-md` (imágenes de colecciones) y `--radius-lg` (tarjetas y recuadros).
+
+**Márgenes:** el contenido usa `--gutter` (122,5 px a 1440 px) y la navbar `--gutter-nav` (93 px).
+
 **Responsive:** el diseño original solo existe en desktop; el comportamiento compacto es una inferencia.
-Bajo `72rem` (1152 px) la navegación colapsa en un botón "Menú"; bajo `56rem` (896 px) el hero y el banner se apilan,
+Bajo `78rem` (1248 px) la navegación colapsa en un botón "Menú"; bajo `56rem` (896 px) el hero y el banner se apilan,
 y las colecciones y el footer pasan a 2 columnas.
 
 **Carruseles:** `ArchiveSection` usa desplazamiento nativo con `scroll-snap`; las flechas avanzan una tarjeta y se ocultan
@@ -82,14 +87,13 @@ al llegar a un extremo. La última tarjeta es un acceso a "Mostrar más".
 ## Contenido
 
 - **Tarjetas de archivo:** se editan en `src/data/archive.mock.js`. En las descripciones, `**texto**` se muestra en negrita.
-- **Imágenes:** están en `src/assets/images/` como WebP al doble de su tamaño en pantalla (640 px las cuadradas, 1284 px las
-  composiciones). Conviene exportar las nuevas igual: los originales pesan hasta 4 MB.
+- **Imágenes:** están en `src/assets/images/` como WebP al doble de su tamaño en pantalla (640 px las cuadradas, 1284 px la
+  del hero). `composicion-descubre.webp` va a 1632 px y calidad 95 porque su textura pierde detalle con más compresión.
+  Los originales pesan hasta 4 MB: conviene reducirlos antes de agregarlos.
 - Las fotos de `archive/` se recortaron del mockup; hay que reemplazarlas por los originales.
 
 ## Pendientes conocidos
 
-- Los submenús de la navegación abren y cierran, pero sus opciones aún no hacen nada (mock en `src/data/navigation.mock.js`).
-- El buscador, "Búsqueda avanzada" y "Mostrar más" no tienen lógica; "Ver todo" baja a la sección Fotografías.
+- El buscador, "Búsqueda avanzada", "Iniciar sesión" y "Mostrar más" no tienen lógica; "Ver todo" baja a la sección Fotografías.
 - Las tarjetas de colección y de archivo aún no son enlaces.
 - "Sobre nosotros", "Preguntas frecuentes" y "Recortes de prensa" aún no tienen página.
-- El icono de usuario junto al buscador aún no hace nada: falta definir su función.

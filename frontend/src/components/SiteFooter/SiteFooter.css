@@ -1,7 +1,7 @@
 .site-footer {
   --focus-color: var(--color-white);
   display: grid;
-  grid-template-columns: minmax(0, 428fr) minmax(0, 232fr) minmax(0, 232fr) minmax(0, 362fr);
+  grid-template-columns: minmax(0, 374fr) minmax(0, 236fr) minmax(0, 236fr) minmax(0, 349fr);
   align-items: start;
   /* 410 px a 1440 px */
   min-height: var(--h-footer);
@@ -13,9 +13,9 @@
 /* Logo con el personaje apoyado encima de su borde derecho */
 .site-footer__brand {
   position: relative;
-  width: 91.8%; /* 393 px a 1440 px */
-  max-width: 24.5625rem;
-  aspect-ratio: 393 / 267;
+  width: 97.9%; /* 366 px a 1440 px */
+  max-width: 22.875rem;
+  aspect-ratio: 366 / 267;
   margin-top: clamp(-1.6875rem, -1.88vw, 0rem);
 }
 
@@ -23,7 +23,7 @@
   position: absolute;
   top: 28.5%;
   left: 0;
-  width: 59.5%;
+  width: 64%;
   height: auto;
 }
 
@@ -31,7 +31,7 @@
   position: absolute;
   top: 0;
   right: 0;
-  width: 55.5%;
+  width: 59.6%;
   height: auto;
 }
 
@@ -41,6 +41,10 @@
   font-weight: var(--fw-black);
   line-height: 1.2;
   text-transform: uppercase;
+}
+
+.site-footer__contact .site-footer__title {
+  white-space: nowrap;
 }
 
 .site-footer__text {
@@ -58,7 +62,9 @@
 .site-footer__email {
   display: inline-block;
   margin-top: var(--space-4);
-  padding: 0.4em 0.55em;
+  padding: 0.45em 0.95em;
+  border-radius: var(--radius-xs);
+  box-shadow: var(--shadow);
   background: var(--color-red);
   font-size: var(--fs-nav);
   font-weight: var(--fw-bold);

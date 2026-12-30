@@ -1,13 +1,13 @@
 .hero {
   --focus-color: var(--color-white);
   display: grid;
-  grid-template-columns: minmax(0, 592fr) minmax(0, 602fr);
-  column-gap: clamp(1.5rem, 5vw, 4.5rem);
+  grid-template-columns: minmax(0, 597fr) minmax(0, 600fr);
+  column-gap: clamp(1.25rem, 2.08vw, 1.875rem);
   align-items: center;
   /* 490 px a 1440 px */
   min-height: var(--h-hero);
-  /* El texto entra 21 px respecto del margen general y la composición sale 33 px */
-  padding-inline: calc(var(--gutter) + min(1.46vw, 1.3125rem)) calc(var(--gutter) - min(2.29vw, 2.0625rem));
+  /* La composición sobresale 33 px del margen general */
+  padding-inline: var(--gutter) calc(var(--gutter) - min(2.29vw, 2.0625rem));
   background: var(--color-red);
   color: var(--color-white);
 }
@@ -41,6 +41,7 @@
   margin-top: clamp(0.75rem, 1.4vw, 1.25rem);
   font-size: var(--fs-body);
   line-height: var(--lh-body);
+  text-align: justify;
 }
 
 .hero__illustration {
@@ -59,6 +60,11 @@
 
   .hero__title-line {
     display: inline;
+  }
+
+  /* En columnas angostas el justificado deja huecos entre palabras */
+  .hero__description {
+    text-align: start;
   }
 
   .hero__illustration {
