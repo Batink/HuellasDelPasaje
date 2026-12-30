@@ -2,10 +2,10 @@
   display: flex;
   align-items: center;
   gap: var(--space-2);
-  width: clamp(11rem, 19.17vw, 17.25rem); /* 276 px a 1440 px */
+  width: clamp(11rem, 18.05vw, 16.25rem); /* 260 px a 1440 px */
   min-width: 0;
-  padding: 0 0.5rem 0 1.0625rem;
-  border-radius: var(--radius-pill);
+  padding: 0 0.375rem 0 0.75rem;
+  border-radius: var(--radius-xs);
   background: var(--color-white);
   color: var(--color-ink);
 }
@@ -38,7 +38,7 @@
   height: 1.75rem;
   padding: 0;
   border: 0;
-  border-radius: var(--radius-pill);
+  border-radius: var(--radius-xs);
   background: transparent;
 }
 

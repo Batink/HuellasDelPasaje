@@ -5,6 +5,15 @@ import './ArchiveSection.css'
 // Margen (px) para considerar que el carrusel ya llegó a un extremo.
 const EDGE_TOLERANCE = 24
 
+/** Glifo ">" de Bomber Urban (30 px) como vector: así queda centrado exacto, sin las métricas de la fuente. */
+function ArrowIcon() {
+  return (
+    <svg viewBox="161 110 238 306" width="20" height="25.5" fill="currentColor" aria-hidden="true" focusable="false">
+      <path d="M162 130C160 118 172 108 188 113C205 118 235 148 275 178C310 203 345 220 375 235C395 246 402 262 394 280C385 298 355 318 325 342C295 366 265 390 240 405C220 417 195 417 186 400C178 385 186 373 202 361C240 333 300 296 341 269C310 257 270 230 235 205C205 184 166 155 162 130Z" />
+    </svg>
+  )
+}
+
 /**
  * Sección de portada con un carrusel horizontal de archivos.
  * El desplazamiento es nativo (táctil, rueda, teclado); las flechas avanzan una tarjeta
@@ -90,7 +99,7 @@ export default function ArchiveSection({ id, title, tag, theme, items }) {
           hidden={!canScroll.prev}
           onClick={() => scrollByCard(-1)}
         >
-          <span aria-hidden="true">&lt;</span>
+          <ArrowIcon />
         </button>
         <button
           type="button"
@@ -99,7 +108,7 @@ export default function ArchiveSection({ id, title, tag, theme, items }) {
           hidden={!canScroll.next}
           onClick={() => scrollByCard(1)}
         >
-          <span aria-hidden="true">&gt;</span>
+          <ArrowIcon />
         </button>
       </div>
     </section>

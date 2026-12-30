@@ -1,3 +1,8 @@
+/* Al saltar a una sección, deja libre el alto de la navbar fija */
+html {
+  scroll-padding-top: var(--h-nav);
+}
+
 body {
   font-family: var(--font-sans);
   font-weight: var(--fw-regular);
