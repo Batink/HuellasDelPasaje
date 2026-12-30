@@ -1,0 +1,23 @@
+{
+  "kind": "collectionType",
+  "collectionName": "tipos",
+  "info": {
+    "singularName": "tipo",
+    "pluralName": "tipos",
+    "displayName": "Tipo de archivo",
+    "description": "Fotografías, Flyers, Material Musical, Revistas…"
+  },
+  "options": { "draftAndPublish": false },
+  "attributes": {
+    "nombre": { "type": "string", "required": true, "unique": true },
+    "slug": { "type": "uid", "targetField": "nombre", "required": true },
+    "etiqueta": { "type": "string", "required": true },
+    "orden": { "type": "integer", "default": 0 },
+    "archivos": {
+      "type": "relation",
+      "relation": "oneToMany",
+      "target": "api::archivo.archivo",
+      "mappedBy": "tipo"
+    }
+  }
+}
