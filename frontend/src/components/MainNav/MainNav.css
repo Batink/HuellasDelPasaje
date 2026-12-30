@@ -102,7 +102,11 @@
     flex-direction: column;
     align-items: stretch;
     gap: var(--space-4);
-    padding-bottom: var(--space-4);
+    /* Con la navbar fija, el menú abierto se desplaza por dentro si no cabe en la pantalla */
+    max-height: calc(100dvh - var(--h-nav));
+    margin-inline: -0.5rem;
+    padding: 0 0.5rem var(--space-4);
+    overflow-y: auto;
   }
 
   .main-nav__panel.is-open {
