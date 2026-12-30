@@ -483,7 +483,7 @@ export interface AdminUser extends Struct.CollectionTypeSchema {
 export interface ApiArchivoArchivo extends Struct.CollectionTypeSchema {
   collectionName: 'archivos';
   info: {
-    description: 'Pieza del archivo hist\u00F3rico: foto, flyer, material musical o revista.';
+    description: 'Pieza del archivo hist\u00F3rico: foto, flyer, material musical, revista o recorte de prensa.';
     displayName: 'Archivo';
     pluralName: 'archivos';
     singularName: 'archivo';
@@ -508,6 +508,7 @@ export interface ApiArchivoArchivo extends Struct.CollectionTypeSchema {
     createdBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
       Schema.Attribute.Private;
     descripcion: Schema.Attribute.RichText;
+    destacado: Schema.Attribute.Boolean & Schema.Attribute.DefaultTo<false>;
     dia_origen: Schema.Attribute.Integer &
       Schema.Attribute.SetMinMax<
         {
@@ -516,13 +517,14 @@ export interface ApiArchivoArchivo extends Struct.CollectionTypeSchema {
         },
         number
       >;
-    imagen: Schema.Attribute.Media<'images'>;
+    imagenes: Schema.Attribute.Media<'images', true>;
     locale: Schema.Attribute.String & Schema.Attribute.Private;
     localizations: Schema.Attribute.Relation<
       'oneToMany',
       'api::archivo.archivo'
     > &
       Schema.Attribute.Private;
+    lugar: Schema.Attribute.String;
     mes_origen: Schema.Attribute.Integer &
       Schema.Attribute.SetMinMax<
         {

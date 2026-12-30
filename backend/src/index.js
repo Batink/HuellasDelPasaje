@@ -5,6 +5,7 @@ const TIPOS_INICIALES = [
   { nombre: 'Flyers', slug: 'flyers', etiqueta: 'Flyer', orden: 2 },
   { nombre: 'Material Musical', slug: 'material-musical', etiqueta: 'M.Musical', orden: 3 },
   { nombre: 'Revistas', slug: 'revistas', etiqueta: 'Revista', orden: 4 },
+  { nombre: 'Recortes de prensa', slug: 'recortes-de-prensa', etiqueta: 'Prensa', orden: 5 },
 ];
 
 // Lo único que puede hacer un visitante sin sesión: leer contenido publicado.
@@ -15,8 +16,10 @@ const LECTURA_PUBLICA = ['archivo', 'tipo', 'coleccion'].flatMap((nombre) => [
 
 async function crearTiposIniciales(strapi) {
   const tipos = strapi.documents('api::tipo.tipo');
-  if ((await tipos.count()) > 0) return;
-  for (const data of TIPOS_INICIALES) await tipos.create({ data });
+  const existentes = new Set((await tipos.findMany({ fields: ['slug'] })).map(({ slug }) => slug));
+  for (const data of TIPOS_INICIALES) {
+    if (!existentes.has(data.slug)) await tipos.create({ data });
+  }
 }
 
 async function permitirLecturaPublica(strapi) {

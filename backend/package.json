@@ -13,7 +13,9 @@
     "strapi": "strapi",
     "upgrade": "npx @strapi/upgrade latest",
     "upgrade:dry": "npx @strapi/upgrade latest --dry",
-    "db:create": "node --env-file=.env scripts/crear-base.js"
+    "db:create": "node --env-file=.env scripts/crear-base.js",
+    "import:notion": "node scripts/importar-notion.js",
+    "images:cards": "node scripts/generar-tarjetas.js"
   },
   "dependencies": {
     "@strapi/database": "5.68.0",
@@ -24,9 +26,12 @@
     "react": "^18.0.0",
     "react-dom": "^18.0.0",
     "react-router-dom": "^6.30.3",
+    "sharp": "0.35.5",
     "styled-components": "^6.0.0"
   },
-  "devDependencies": {},
+  "devDependencies": {
+    "adm-zip": "0.7.2"
+  },
   "engines": {
     "node": ">=22.0.0 <=26.x.x",
     "npm": ">=6.0.0"

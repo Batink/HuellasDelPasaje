@@ -32,17 +32,39 @@ El panel se puede ver en español desde el perfil de cada usuario.
 | `anio_origen`, `mes_origen`, `dia_origen` | Fecha de origen; se llena solo lo que se conoce: año, mes y año, o fecha completa |
 | `descripcion` | Markdown; la negrita es opcional, con `**texto**` |
 | `procedencia` | Fuente |
-| `imagen` | Una imagen |
+| `lugar` | Lugar de origen; vacío si no se conoce |
+| `destacado` | Si está marcado, sale en la portada antes que los demás de su tipo |
+| `imagenes` | Una o varias imágenes; la primera es la principal |
 | `tipo` | Un tipo de archivo |
 | `colecciones` | Una o varias colecciones |
 
-**Tipo de archivo:** `nombre`, `slug`, `etiqueta` (texto corto de la tarjeta) y `orden`. Los cuatro iniciales se crean
-al arrancar si la tabla está vacía.
+**Tipo de archivo:** `nombre`, `slug`, `etiqueta` (texto corto de la tarjeta) y `orden`. Los cinco iniciales se crean
+al arrancar si falta alguno (se reconocen por su `slug`).
 
 **Colección:** `nombre`, `slug`, `imagen` y `orden`.
 
 Los modelos están en `src/api/*/content-types/*/schema.json`. Si se cambian desde el panel (solo en modo `develop`),
 esos archivos se modifican y hay que subirlos al repositorio.
+
+## Importar desde Notion
+
+Con el export en `importacion/` (formato "Markdown y CSV", sin descomprimir) y Strapi detenido:
+
+```bash
+npm run import:notion -- "../importacion/export.zip" --revisar   # solo revisa, no guarda
+npm run import:notion -- "../importacion/export.zip"             # importa
+```
+
+Todo entra como **borrador**. Se puede repetir: los archivos que ya existen (mismo `slug`) se omiten y no se modifican.
+
+## Imágenes livianas
+
+Al subir una imagen, además de los tamaños de Strapi se crea `tarjeta`: un WebP de unos 640 px que usa el sitio
+(`src/utils/tarjeta.js`). El original no se modifica. Para crearla en imágenes que no la tengan:
+
+```bash
+npm run images:cards
+```
 
 ## API
 

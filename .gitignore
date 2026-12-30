@@ -8,3 +8,6 @@ archivos pal claudito/
 
 # Export de Notion (material original, solo local)
 /importacion/
+
+# Respaldos de la base y las imágenes (solo local)
+/respaldos/
