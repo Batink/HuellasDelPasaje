@@ -1,7 +1,7 @@
 'use strict';
 
 // Importa como borradores los archivos de un export de Notion ("Markdown y CSV", en .zip).
-// Uso: npm run import:notion -- <ruta.zip> [--revisar]
+// Uso: npm run import:notion -- <ruta.zip> [--revisar] [--actualizar]
 const fs = require('node:fs/promises');
 const os = require('node:os');
 const path = require('node:path');
@@ -15,6 +15,17 @@ const TIPOS = {
   Revista: 'revistas',
   'Recorte de prensa': 'recortes-de-prensa',
 };
+// "Subcategoría" en Notion. El orden de la lista es el que tendrán al crearse.
+const COLECCIONES = [
+  'Kultura Hip Hop y Kalimba Records',
+  'Industria musical',
+  'Cultura b-boy',
+  'Cultura graffiti',
+  'Grandes encuentros',
+  'Vieja escuela',
+  'Conexión internacional',
+  'Escena de regiones',
+];
 const LUGARES_VACIOS = ['', 'Sin lugar', 'Desconocido'];
 const ESPACIO_MINIMO_GB = 2;
 
@@ -55,6 +66,13 @@ function leerPagina(entrada, entradas) {
     const tipo = TIPOS[datos['Tipo de archivo']];
     if (!tipo) throw new Error(`tipo no reconocido: "${datos['Tipo de archivo']}"`);
 
+    const colecciones = (datos['Subcategoría'] ?? '').split(', ').filter(Boolean);
+    const desconocida = colecciones.find((coleccion) => !COLECCIONES.includes(coleccion));
+    if (desconocida) throw new Error(`subcategoría no reconocida: "${desconocida}"`);
+
+    const notionId = /([0-9a-f]{32})\.md$/.exec(entrada.entryName)?.[1];
+    if (!notionId) throw new Error('el archivo no trae el identificador de Notion');
+
     const imagenes = cuerpo
       .join('\n')
       .split('\n')
@@ -71,8 +89,10 @@ function leerPagina(entrada, entradas) {
 
     return {
       tipo,
+      colecciones: colecciones.map(crearSlug),
       imagenes,
       campos: {
+        notion_id: notionId,
         nombre,
         slug: crearSlug(nombre),
         ...leerFecha(datos.Fecha ?? ''),
@@ -126,8 +146,8 @@ async function subirImagen(strapi, entrada, carpeta, nombreBase, textoAlternativ
   return subida;
 }
 
-async function importarArchivo(strapi, archivo, tipos, carpeta) {
-  const { campos, imagenes, tipo } = archivo;
+async function importarArchivo(strapi, archivo, relaciones, carpeta) {
+  const { campos, imagenes } = archivo;
   const subidas = [];
   try {
     for (const [i, entrada] of imagenes.entries()) {
@@ -135,7 +155,7 @@ async function importarArchivo(strapi, archivo, tipos, carpeta) {
       subidas.push(await subirImagen(strapi, entrada, carpeta, base, campos.nombre));
     }
     await strapi.documents('api::archivo.archivo').create({
-      data: { ...campos, tipo: tipos.get(tipo), imagenes: subidas.map(({ id }) => id) },
+      data: { ...campos, ...relaciones, imagenes: subidas.map(({ id }) => id) },
       status: 'draft',
     });
   } catch (error) {
@@ -143,6 +163,38 @@ async function importarArchivo(strapi, archivo, tipos, carpeta) {
     for (const subida of subidas) await strapi.plugin('upload').service('upload').remove(subida);
     throw error;
   }
+}
+
+// Crea las colecciones que falten y devuelve el documentId de cada slug.
+async function prepararColecciones(strapi) {
+  const documentos = strapi.documents('api::coleccion.coleccion');
+  const ids = new Map((await documentos.findMany()).map((c) => [c.slug, c.documentId]));
+  for (const [i, nombre] of COLECCIONES.entries()) {
+    const slug = crearSlug(nombre);
+    if (ids.has(slug)) continue;
+    const creada = await documentos.create({ data: { nombre, slug, orden: i + 1 } });
+    ids.set(slug, creada.documentId);
+  }
+  return ids;
+}
+
+// Deja los textos, el tipo y las colecciones como en Notion. No toca imágenes ni `destacado`.
+// Devuelve los campos que cambiaron.
+async function actualizarArchivo(strapi, existente, { campos }, relaciones) {
+  const cambios = Object.keys(campos).filter((campo) => (existente[campo] ?? null) !== campos[campo]);
+  if (existente.tipo?.documentId !== relaciones.tipo) cambios.push('tipo');
+  const ordenados = (ids) => [...ids].sort().join();
+  if (ordenados(existente.colecciones.map((c) => c.documentId)) !== ordenados(relaciones.colecciones)) {
+    cambios.push('colecciones');
+  }
+  if (!cambios.length) return cambios;
+
+  const documentos = strapi.documents('api::archivo.archivo');
+  const { documentId } = existente;
+  const publicado = await documentos.findOne({ documentId, status: 'published', fields: ['slug'] });
+  await documentos.update({ documentId, data: { ...campos, ...relaciones } });
+  if (publicado) await documentos.publish({ documentId });
+  return cambios;
 }
 
 async function main() {
@@ -171,16 +223,37 @@ async function main() {
     const tipos = new Map(
       (await strapi.documents('api::tipo.tipo').findMany()).map((t) => [t.slug, t.documentId]),
     );
-    const existentes = new Set(
-      (await strapi.db.query('api::archivo.archivo').findMany({ select: ['slug'] })).map((a) => a.slug),
-    );
-    const pendientes = archivos.filter(({ campos }) => !existentes.has(campos.slug));
-    console.log(`Ya existían: ${archivos.length - pendientes.length}. Por importar: ${pendientes.length}.`);
+    const colecciones = await prepararColecciones(strapi);
+    const relacionesDe = (archivo) => ({
+      tipo: tipos.get(archivo.tipo),
+      colecciones: archivo.colecciones.map((slug) => colecciones.get(slug)),
+    });
+
+    // Por identificador de Notion, que no cambia aunque cambie el nombre; si no lo tiene, por slug.
+    const guardados = await strapi
+      .documents('api::archivo.archivo')
+      .findMany({ status: 'draft', populate: ['tipo', 'colecciones'], limit: -1 });
+    const porNotionId = new Map(guardados.filter((a) => a.notion_id).map((a) => [a.notion_id, a]));
+    const porSlug = new Map(guardados.filter((a) => !a.notion_id).map((a) => [a.slug, a]));
+    const buscar = ({ campos }) => porNotionId.get(campos.notion_id) ?? porSlug.get(campos.slug);
+
+    const pendientes = archivos.filter((archivo) => !buscar(archivo));
+    const existentes = archivos.filter(buscar);
+    console.log(`Ya existían: ${existentes.length}. Por importar: ${pendientes.length}.`);
+
+    if (argumentos.includes('--actualizar')) {
+      const resumen = {};
+      for (const archivo of existentes) {
+        const cambios = await actualizarArchivo(strapi, buscar(archivo), archivo, relacionesDe(archivo));
+        for (const campo of cambios) resumen[campo] = (resumen[campo] ?? 0) + 1;
+      }
+      console.log('Cambios por campo:', resumen);
+    }
 
     // De a uno y deteniéndose al primer error: al repetir, continúa donde quedó.
     for (const [i, archivo] of pendientes.entries()) {
       try {
-        await importarArchivo(strapi, archivo, tipos, carpeta);
+        await importarArchivo(strapi, archivo, relacionesDe(archivo), carpeta);
       } catch (error) {
         throw new Error(`se detuvo en "${archivo.campos.nombre}": ${error.message}`);
       }

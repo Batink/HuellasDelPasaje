@@ -534,6 +534,7 @@ export interface ApiArchivoArchivo extends Struct.CollectionTypeSchema {
         number
       >;
     nombre: Schema.Attribute.String & Schema.Attribute.Required;
+    notion_id: Schema.Attribute.String & Schema.Attribute.Private;
     procedencia: Schema.Attribute.String;
     publishedAt: Schema.Attribute.DateTime;
     slug: Schema.Attribute.UID<'nombre'> & Schema.Attribute.Required;
