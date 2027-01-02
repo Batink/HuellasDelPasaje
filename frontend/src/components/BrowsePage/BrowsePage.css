@@ -27,35 +27,6 @@
   margin-top: calc(23.5 * var(--u));
 }
 
-.browse-page__back {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: calc(4 * var(--u));
-  width: calc(118 * var(--u));
-  height: calc(39 * var(--u));
-  margin-block: calc(-0.75 * var(--u));
-  padding: 0;
-  border: calc(3 * var(--u)) solid var(--color-red);
-  border-radius: calc(8 * var(--u));
-  background: var(--color-white);
-  color: var(--color-red);
-  font-family: var(--font-graffiti);
-  font-size: calc(21.7 * var(--u));
-  line-height: 1;
-  text-transform: uppercase;
-}
-
-.browse-page__back svg {
-  width: calc(18 * var(--u));
-  height: calc(18 * var(--u));
-}
-
-.browse-page__back:hover {
-  text-decoration: underline;
-  text-decoration-thickness: 2px;
-}
-
 .browse-page__sort {
   width: calc(251 * var(--u));
 }
@@ -196,7 +167,6 @@
     width: auto;
   }
 
-  .browse-page__back,
   .browse-page__view {
     height: 2.75rem;
     margin: 0;

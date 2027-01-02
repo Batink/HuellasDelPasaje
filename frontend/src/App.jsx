@@ -3,6 +3,7 @@ import MainLayout from './layouts/MainLayout/MainLayout.jsx'
 import HomePage from './pages/HomePage/HomePage.jsx'
 import SearchPage from './pages/SearchPage/SearchPage.jsx'
 import CategoryPage from './pages/CategoryPage/CategoryPage.jsx'
+import ArchivePage from './pages/ArchivePage/ArchivePage.jsx'
 import NotFoundPage from './pages/NotFoundPage/NotFoundPage.jsx'
 import { categoryPages } from './data/categoryPages.js'
 import { collectionPages } from './data/collectionPages.js'
@@ -25,6 +26,7 @@ export default function App() {
               element={<CategoryPage key={id} collection={id} title={title} banner={banner} />}
             />
           ))}
+          <Route path="archivo/:slug" element={<ArchivePage />} />
           <Route path="*" element={<NotFoundPage />} />
         </Route>
       </Routes>

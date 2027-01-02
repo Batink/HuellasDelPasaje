@@ -1,0 +1,22 @@
+.image-viewer {
+  display: flex;
+  overflow: hidden;
+  scrollbar-width: none;
+}
+
+.image-viewer.is-zoomed {
+  overflow: auto;
+  cursor: grab;
+}
+
+.image-viewer.is-zoomed:active {
+  cursor: grabbing;
+}
+
+/* margin auto centra la imagen sin recortarla cuando es más grande que el marco */
+.image-viewer__image {
+  flex: none;
+  max-width: none;
+  margin: auto;
+  user-select: none;
+}

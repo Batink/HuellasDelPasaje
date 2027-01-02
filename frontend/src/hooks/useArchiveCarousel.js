@@ -7,9 +7,12 @@ const BATCH_SIZE = 8
 // pendingIds: archivos que aún no se muestran. moreStatus: 'idle' | 'loading' | 'error'.
 const INITIAL = { status: 'loading', items: [], pendingIds: [], moreStatus: 'idle' }
 
+// Lo ya cargado de cada carrusel: al volver a la portada sigue donde estaba. Se renueva al recargar la página.
+const savedStates = new Map()
+
 /** Archivos de un tipo para su carrusel, por tandas. `status`: 'loading' | 'ready' | 'error'. */
 export function useArchiveCarousel(typeSlug) {
-  const [state, setState] = useState(INITIAL)
+  const [state, setState] = useState(() => savedStates.get(typeSlug) ?? INITIAL)
   const [attempt, setAttempt] = useState(0)
   const controllerRef = useRef(null)
   const loadingMoreRef = useRef(false) // el estado llega tarde para frenar dos pedidos seguidos
@@ -18,6 +21,7 @@ export function useArchiveCarousel(typeSlug) {
     const controller = new AbortController()
     const { signal } = controller
     controllerRef.current = controller
+    if (savedStates.has(typeSlug)) return () => controller.abort()
 
     async function load() {
       try {
@@ -35,6 +39,10 @@ export function useArchiveCarousel(typeSlug) {
     load()
     return () => controller.abort()
   }, [typeSlug, attempt])
+
+  useEffect(() => {
+    if (state.status === 'ready') savedStates.set(typeSlug, { ...state, moreStatus: 'idle' })
+  }, [typeSlug, state])
 
   const retry = useCallback(() => {
     setState(INITIAL)

@@ -1,12 +1,15 @@
 import { useCallback, useEffect, useState } from 'react'
 import { fetchArchivesByIds } from '../api/archives.js'
 
+// Tarjetas ya cargadas: al volver desde un archivo la lista aparece de inmediato, en la misma posición.
+const knownCards = new Map()
+
 /**
  * Tarjetas de esos ids, en el mismo orden. Recuerda las ya pedidas, así que solo solicita las que faltan.
  * Mientras llegan, `cards` conserva las anteriores. `status`: 'loading' | 'ready' | 'error'.
  */
 export function useArchiveCards(ids) {
-  const [loaded, setLoaded] = useState(() => new Map())
+  const [loaded, setLoaded] = useState(() => new Map(knownCards))
   const [shown, setShown] = useState([])
   const [failedKey, setFailedKey] = useState(null)
   const key = ids.join()
@@ -18,6 +21,7 @@ export function useArchiveCards(ids) {
     const controller = new AbortController()
     fetchArchivesByIds(wanted.filter((id) => !loaded.has(id)), controller.signal).then(
       (cards) => {
+        for (const card of cards) knownCards.set(card.id, card)
         if (controller.signal.aborted) return
         setLoaded((current) => {
           const next = new Map(current)

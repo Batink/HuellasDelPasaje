@@ -1,13 +1,13 @@
+import { Link } from 'react-router-dom'
 import './ArchiveCard.css'
 
 /**
- * Tarjeta de un archivo: imagen cuadrada, etiqueta de tipo, fecha y nombre.
+ * Tarjeta de un archivo: imagen cuadrada, etiqueta de tipo, fecha y nombre. Enlaza a su página.
  * La imagen lleva alt vacío porque el nombre visible ya la explica.
- * TODO: convertir en enlace cuando exista la página de cada archivo.
  */
-export default function ArchiveCard({ imageSrc, tag, date, title }) {
+export default function ArchiveCard({ slug, imageSrc, tag, date, title }) {
   return (
-    <article className="archive-card">
+    <Link className="archive-card" to={`/archivo/${slug}`}>
       <img className="archive-card__image" src={imageSrc} alt="" width="640" height="640" loading="lazy" />
       <div className="archive-card__body">
         <div className="archive-card__meta">
@@ -16,6 +16,6 @@ export default function ArchiveCard({ imageSrc, tag, date, title }) {
         </div>
         <h3 className="archive-card__title">{title}</h3>
       </div>
-    </article>
+    </Link>
   )
 }

@@ -13,6 +13,11 @@
   color: var(--card-text);
 }
 
+.archive-card:hover .archive-card__title {
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+}
+
 .archive-card__image {
   width: 100%;
   height: auto;
