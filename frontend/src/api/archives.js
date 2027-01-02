@@ -15,16 +15,19 @@ function formatDate({ dia_origen: day, mes_origen: month, anio_origen: year }) {
   return [month && day && twoDigits(day), month && twoDigits(month), year].filter(Boolean).join('/')
 }
 
+const toAbsoluteUrl = (url) => url && new URL(url, STRAPI_URL).href
+
 function toArchive(entry) {
   // La primera imagen es la principal. `tarjeta` es la versión WebP liviana que genera el backend.
   const image = entry.imagenes?.[0]
   const url = image?.formats?.tarjeta?.url ?? image?.url
   return {
     id: entry.documentId,
+    slug: entry.slug,
     title: entry.nombre,
     date: formatDate(entry),
     tag: entry.tipo?.etiqueta,
-    imageSrc: url && new URL(url, STRAPI_URL).href,
+    imageSrc: toAbsoluteUrl(url),
   }
 }
 
@@ -125,6 +128,7 @@ export async function fetchArchivesByIds(ids, signal) {
     'fields[1]': 'anio_origen',
     'fields[2]': 'mes_origen',
     'fields[3]': 'dia_origen',
+    'fields[4]': 'slug',
     'populate[imagenes][fields][0]': 'url',
     'populate[imagenes][fields][1]': 'formats',
     'populate[tipo][fields][0]': 'etiqueta',
@@ -136,4 +140,41 @@ export async function fetchArchivesByIds(ids, signal) {
   const { data } = await requestArchives(params, signal)
   // Strapi no respeta el orden de los ids pedidos.
   return data.map(toArchive).sort((a, b) => ids.indexOf(a.id) - ids.indexOf(b.id))
+}
+
+/** Datos completos de un archivo, con todas sus imágenes. Devuelve null si no existe o no está publicado. */
+export async function fetchArchive(slug, signal) {
+  const { data } = await requestArchives(
+    {
+      'filters[slug][$eq]': slug,
+      'populate[imagenes][fields][0]': 'url',
+      'populate[imagenes][fields][1]': 'formats',
+      'populate[imagenes][fields][2]': 'width',
+      'populate[imagenes][fields][3]': 'height',
+      'populate[imagenes][fields][4]': 'ext',
+      'populate[tipo][fields][0]': 'slug',
+      'populate[tipo][fields][1]': 'etiqueta',
+    },
+    signal,
+  )
+  const entry = data[0]
+  if (!entry) return null
+  const images = entry.imagenes ?? []
+  return {
+    title: entry.nombre,
+    date: formatDate(entry),
+    place: entry.lugar,
+    description: entry.descripcion,
+    source: entry.procedencia,
+    type: entry.tipo && { slug: entry.tipo.slug, label: entry.tipo.etiqueta },
+    images: images.map(({ id, url, formats, width, height, ext }, index) => ({
+      id,
+      width,
+      height,
+      src: toAbsoluteUrl(formats?.large?.url ?? url),
+      fullSrc: toAbsoluteUrl(url),
+      thumbSrc: toAbsoluteUrl(formats?.thumbnail?.url ?? url),
+      fileName: `${entry.slug}${images.length > 1 ? `-${index + 1}` : ''}${ext}`,
+    })),
+  }
 }

@@ -1,10 +1,13 @@
-import { useEffect, useRef, useState } from 'react'
+import { useEffect, useLayoutEffect, useRef, useState } from 'react'
 import { Link } from 'react-router-dom'
 import ArchiveCard from '../ArchiveCard/ArchiveCard.jsx'
 import './ArchiveSection.css'
 
 // Margen (px) para considerar que el carrusel ya llegó a un extremo.
 const EDGE_TOLERANCE = 24
+
+// Posición de cada carrusel, para encontrarlo igual al volver desde un archivo.
+const savedPositions = new Map()
 
 /** Glifo ">" de Bomber Urban (30 px) como vector: así queda centrado exacto, sin las métricas de la fuente. */
 function ArrowIcon() {
@@ -23,6 +26,12 @@ function ArrowIcon() {
 function ArchiveCarousel({ title, titleId, items, hasMore, moreStatus, onLoadMore }) {
   const scrollerRef = useRef(null)
   const [canScroll, setCanScroll] = useState({ prev: false, next: false })
+
+  useLayoutEffect(() => {
+    const scroller = scrollerRef.current
+    scroller.scrollTo({ left: savedPositions.get(titleId) ?? 0, behavior: 'instant' })
+    return () => savedPositions.set(titleId, scroller.scrollLeft)
+  }, [titleId])
 
   useEffect(() => {
     const scroller = scrollerRef.current
@@ -91,6 +100,7 @@ function ArchiveCarousel({ title, titleId, items, hasMore, moreStatus, onLoadMor
           {items.map((item) => (
             <li key={item.id} className="archive-section__item">
               <ArchiveCard
+                slug={item.slug}
                 imageSrc={item.imageSrc}
                 tag={item.tag}
                 date={item.date}

@@ -1,0 +1,213 @@
+/*
+ * Medidas tomadas del mockup, llevadas a 1440 px. --u vale 1 px a 1440 px y se reduce con la pantalla
+ * hasta 1248 px; bajo ese ancho vuelve a 1 px para que los textos se puedan leer (igual que en BrowsePage.css).
+ */
+.archive-page {
+  --u: min(1px, 100vw / 1440);
+  padding: calc(82 * var(--u)) var(--gutter) calc(75 * var(--u));
+}
+
+.archive-page__toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: calc(15 * var(--u));
+}
+
+.archive-page__tools {
+  display: flex;
+  gap: calc(10 * var(--u));
+}
+
+.archive-page__tool {
+  display: grid;
+  place-items: center;
+  width: calc(38.5 * var(--u));
+  height: calc(39 * var(--u));
+  padding: 0;
+  border: 0;
+  border-radius: calc(6 * var(--u));
+  background: var(--color-ink);
+  color: var(--color-white);
+}
+
+.archive-page__tool svg {
+  width: calc(24 * var(--u));
+  height: calc(24 * var(--u));
+}
+
+.archive-page__tool[aria-disabled='true'] {
+  opacity: 0.4;
+  cursor: default;
+}
+
+.archive-page__tool[aria-busy='true'] {
+  cursor: progress;
+}
+
+/* Recuadro gris: imagen a la izquierda y ficha a la derecha */
+.archive-page__sheet {
+  display: grid;
+  grid-template-columns: minmax(0, 646fr) minmax(0, 483fr);
+  gap: calc(21.5 * var(--u));
+  min-height: calc(437 * var(--u));
+  margin-top: calc(41 * var(--u));
+  padding: calc(27 * var(--u)) calc(16.5 * var(--u)) calc(18 * var(--u)) calc(27 * var(--u));
+  border-radius: calc(20 * var(--u));
+  background: var(--color-surface);
+  box-shadow: var(--shadow);
+}
+
+.archive-page__media {
+  display: flex;
+  flex-direction: column;
+  gap: calc(12 * var(--u));
+}
+
+/* Alto según la imagen: 392 px como en el mockup y más para las verticales, que si no quedarían muy chicas */
+.archive-page__media .image-viewer {
+  flex: 1 0 auto;
+  height: clamp(392 * var(--u), 646 * var(--u) / var(--ratio), 560 * var(--u));
+}
+
+.archive-page__empty {
+  align-items: center;
+  justify-content: center;
+}
+
+.archive-page__thumbs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: calc(8 * var(--u));
+}
+
+.archive-page__thumb {
+  display: block;
+  width: calc(64 * var(--u));
+  height: calc(64 * var(--u));
+  padding: 0;
+  overflow: hidden;
+  border: 3px solid transparent;
+  border-radius: calc(7 * var(--u));
+  background: none;
+}
+
+.archive-page__thumb[aria-current] {
+  border-color: var(--color-red);
+}
+
+.archive-page__thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.archive-page__info {
+  padding: calc(19.5 * var(--u)) calc(28 * var(--u)) calc(24 * var(--u)) calc(16.5 * var(--u));
+  background: var(--color-white);
+  overflow-wrap: anywhere; /* hay procedencias que son direcciones web muy largas */
+}
+
+.archive-page__title {
+  display: flex;
+  align-items: center;
+  min-height: calc(75 * var(--u));
+  padding: calc(14 * var(--u)) calc(18 * var(--u));
+  border-radius: calc(13 * var(--u));
+  background: var(--color-red);
+  color: var(--color-white);
+  font-size: calc(20.5 * var(--u));
+  font-weight: var(--fw-bold);
+  line-height: 1;
+  text-transform: uppercase;
+}
+
+.archive-page__fields {
+  display: grid;
+  gap: calc(16.5 * var(--u));
+  margin: calc(32 * var(--u)) 0 0;
+  padding-left: calc(10 * var(--u));
+  font-size: calc(16.8 * var(--u));
+  line-height: 1.02;
+}
+
+.archive-page__fields dt {
+  display: inline;
+  margin-right: 0.15em;
+  font-weight: var(--fw-bold);
+  text-transform: uppercase;
+}
+
+.archive-page__fields dd {
+  display: inline;
+  margin: 0;
+}
+
+.archive-page__fields a:hover {
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
+.archive-page__message {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-4);
+  font-size: var(--fs-card-text);
+  text-align: center;
+}
+
+.archive-page__message h1 {
+  font-size: var(--fs-cta);
+  font-weight: var(--fw-black);
+  line-height: 1;
+  text-transform: uppercase;
+}
+
+.archive-page__action {
+  padding: 0.3em 0.7em;
+  border: 0;
+  border-radius: var(--radius-sm);
+  background: var(--color-red);
+  color: var(--color-white);
+  font-family: var(--font-graffiti);
+  font-size: var(--fs-more);
+  line-height: 1.2;
+  text-transform: uppercase;
+}
+
+@media (max-width: 78rem) {
+  .archive-page {
+    --u: 1px;
+    padding-top: clamp(1.75rem, 4vw, 3rem);
+  }
+
+  .archive-page__sheet {
+    margin-top: 1.5rem;
+  }
+}
+
+/* Apilado: la imagen arriba, a todo el ancho, y la ficha debajo */
+@media (max-width: 56rem) {
+  .archive-page__sheet {
+    grid-template-columns: minmax(0, 1fr);
+    padding: clamp(0.75rem, 3vw, 1.5rem);
+  }
+
+  .archive-page__media .image-viewer {
+    height: clamp(12rem, 84vw / var(--ratio), 70vh);
+  }
+
+  .archive-page__fields {
+    line-height: 1.25;
+  }
+}
+
+/* Teléfono: botones más altos para el dedo */
+@media (max-width: 40rem) {
+  .archive-page__tool {
+    width: 2.75rem;
+    height: 2.75rem;
+  }
+}

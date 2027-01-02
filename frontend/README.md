@@ -26,7 +26,7 @@ frontend/
 ├── public/fonts/            # .woff2 de Switzer y Graffiti (ver su README)
 └── src/
     ├── main.jsx             # punto de entrada
-    ├── App.jsx              # BrowserRouter + rutas (/, /busqueda-avanzada, categorías, colecciones y 404)
+    ├── App.jsx              # BrowserRouter + rutas (/, /busqueda-avanzada, categorías, colecciones, archivo y 404)
     ├── layouts/MainLayout/  # skip-link + header + <main> + footer
     ├── pages/               # HomePage, SearchPage, CategoryPage, NotFoundPage
     ├── components/          # SiteHeader, MainNav, SearchBox, Hero, MarqueeBand, CategoryGrid,
@@ -93,6 +93,10 @@ de a 8 (`BATCH_SIZE` en `src/hooks/useArchiveCarousel.js`) a medida que se acerc
 simple de la búsqueda avanzada (orden, vista y período). Ambas comparten la lógica (`src/hooks/useArchiveBrowser.js`) y la
 estructura (`BrowsePage`). La foto y el personaje de cada una se definen en `src/data/categoryPages.js`.
 
+**Página de archivo:** todas las tarjetas enlazan a `/archivo/<slug>`. Muestra la imagen con zoom (100 % a 400 %), su descarga
+en calidad original y la ficha que viene de Strapi; los campos vacíos se omiten. Si el archivo tiene varias imágenes, aparecen
+miniaturas para elegir. Al volver, la lista o el carrusel siguen donde estaban.
+
 **Páginas de colección:** las 4 colecciones destacadas de la portada enlazan a `/colecciones/<slug>`, que usa la misma
 `CategoryPage`. Para sumar otra, agrégala en `src/data/collectionPages.js` con el slug que tiene en Strapi.
 
@@ -120,7 +124,7 @@ pantalla hasta 1248 px; más abajo los filtros pasan a varias filas.
 - Recortes de prensa no tiene mockup: su foto y su personaje son provisionales.
 - "Iniciar sesión" no tiene lógica.
 - `huellas-lupa.webp` se recortó del mockup: falta reemplazarlo por la ilustración original.
-- Las tarjetas de archivo aún no son enlaces.
+- Los comentarios de la página de archivo son un espacio reservado (`CommentsPlaceholder`), sin datos reales.
 - Grandes encuentros, Vieja escuela, Conexión internacional y Escena de regiones no tienen página propia (falta su diseño):
   se ven desde la búsqueda avanzada.
 - "Sobre nosotros" y "Preguntas frecuentes" aún no tienen página.

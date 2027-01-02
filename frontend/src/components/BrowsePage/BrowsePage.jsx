@@ -1,9 +1,8 @@
 import { useRef } from 'react'
-import { useNavigate } from 'react-router-dom'
 import ArchiveCard from '../ArchiveCard/ArchiveCard.jsx'
+import BackButton from '../BackButton/BackButton.jsx'
 import FilterMenu from '../FilterMenu/FilterMenu.jsx'
 import Pager from '../Pager/Pager.jsx'
-import ChevronIcon from '../icons/ChevronIcon.jsx'
 import { SORT_OPTIONS, VIEWS } from '../../data/browseOptions.js'
 import './BrowsePage.css'
 
@@ -23,16 +22,9 @@ function GridIcon({ lines }) {
  * y `children` los recuadros bajo los controles.
  */
 export default function BrowsePage({ browser, title, illustration, filters, emptyText, children }) {
-  const navigate = useNavigate()
   const resultsRef = useRef(null)
   const { data, results, cards, status, sort, view, page, pageCount, update, retry } = browser
   const isEmpty = data.status === 'ready' && results.length === 0
-
-  function goBack() {
-    // idx lo guarda React Router: 0 significa que se entró directo a esta página.
-    if (window.history.state?.idx > 0) navigate(-1)
-    else navigate('/')
-  }
 
   function changePage(target) {
     update({ pagina: target > 1 ? target : '' })
@@ -48,10 +40,7 @@ export default function BrowsePage({ browser, title, illustration, filters, empt
         {illustration}
 
         <div className="browse-page__controls">
-          <button type="button" className="browse-page__back" onClick={goBack}>
-            <ChevronIcon direction="left" />
-            Volver
-          </button>
+          <BackButton />
           {filters}
           <FilterMenu
             className="browse-page__sort"
@@ -102,9 +91,9 @@ export default function BrowsePage({ browser, title, illustration, filters, empt
         )}
         {status !== 'error' && !isEmpty && cards.length > 0 && (
           <ul className={`browse-page__grid browse-page__grid--${view.id}`} role="list">
-            {cards.map(({ id, imageSrc, tag, date, title: name }) => (
+            {cards.map(({ id, slug, imageSrc, tag, date, title: name }) => (
               <li key={id}>
-                <ArchiveCard imageSrc={imageSrc} tag={tag} date={date} title={name} />
+                <ArchiveCard slug={slug} imageSrc={imageSrc} tag={tag} date={date} title={name} />
               </li>
             ))}
           </ul>

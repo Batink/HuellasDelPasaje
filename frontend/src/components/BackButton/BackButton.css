@@ -1,0 +1,37 @@
+/* --u: 1 px del diseño a 1440 px. La define la página (ver BrowsePage.css) */
+.back-button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: calc(4 * var(--u));
+  width: calc(118 * var(--u));
+  height: calc(39 * var(--u));
+  margin-block: calc(-0.75 * var(--u));
+  padding: 0;
+  border: calc(3 * var(--u)) solid var(--color-red);
+  border-radius: calc(8 * var(--u));
+  background: var(--color-white);
+  color: var(--color-red);
+  font-family: var(--font-graffiti);
+  font-size: calc(21.7 * var(--u));
+  line-height: 1;
+  text-transform: uppercase;
+}
+
+.back-button svg {
+  width: calc(18 * var(--u));
+  height: calc(18 * var(--u));
+}
+
+.back-button:hover {
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+}
+
+/* Teléfono: más alto para el dedo */
+@media (max-width: 40rem) {
+  .back-button {
+    height: 2.75rem;
+    margin: 0;
+  }
+}
