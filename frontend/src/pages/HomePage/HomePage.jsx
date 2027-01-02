@@ -49,7 +49,7 @@ export default function HomePage() {
         graffitiTitle="el material"
         description="Más de 200 archivos del hip hop chileno reunidos en un solo lugar. Explora, descubre y revive la historia a través de flyers, fotografías, cassettes y mucho más."
         ctaLabel="Ver todo"
-        ctaHref="#fotografias"
+        ctaHref="busqueda-avanzada"
         imageSrc={discoverImageUrl}
         imageAlt="Collage: el personaje de Huellas del Pasaje de espaldas frente a un muro con graffiti, junto a una foto grupal, un flyer y un jockey rojo"
       />

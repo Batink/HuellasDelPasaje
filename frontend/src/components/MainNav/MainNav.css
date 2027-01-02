@@ -43,14 +43,10 @@
   text-underline-offset: 0.3em;
 }
 
-/* Inicio va siempre en negrita */
-.main-nav__link--home {
-  font-weight: var(--fw-bold);
-}
-
-/* Página activa: rayón rojo debajo, del ancho del texto (83 x 12 px como mínimo) */
+/* Página activa: negrita y rayón rojo debajo, del ancho del texto (83 x 12 px como mínimo) */
 .main-nav__link[aria-current='page'] {
   position: relative;
+  font-weight: var(--fw-bold);
 }
 
 .main-nav__link[aria-current='page']::after {

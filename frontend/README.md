@@ -26,12 +26,13 @@ frontend/
 ├── public/fonts/            # .woff2 de Switzer y Graffiti (ver su README)
 └── src/
     ├── main.jsx             # punto de entrada
-    ├── App.jsx              # BrowserRouter + rutas (/, /busqueda-avanzada y 404)
+    ├── App.jsx              # BrowserRouter + rutas (/, /busqueda-avanzada, categorías y 404)
     ├── layouts/MainLayout/  # skip-link + header + <main> + footer
-    ├── pages/               # HomePage, SearchPage, NotFoundPage
+    ├── pages/               # HomePage, SearchPage, CategoryPage, NotFoundPage
     ├── components/          # SiteHeader, MainNav, SearchBox, Hero, MarqueeBand, CategoryGrid,
     │                        # CategoryCard, DiscoverBanner, ArchiveSection, ArchiveCard,
-    │                        # RichText, SiteFooter, FilterMenu, PeriodRange, Pager, icons/
+    │                        # RichText, SiteFooter, BrowsePage, FilterMenu, PeriodRange,
+    │                        # Pager, icons/
     ├── api/                 # consultas a Strapi
     ├── hooks/               # carga de datos para los componentes
     ├── utils/               # funciones auxiliares
@@ -88,7 +89,11 @@ de a 8 (`BATCH_SIZE` en `src/hooks/useArchiveCarousel.js`) a medida que se acerc
 `prefers-reduced-motion` y su texto va en `aria-hidden` (la sección tiene un `h2` accesible oculto). Velocidad:
 `--marquee-duration` (60 s por vuelta por defecto).
 
-**Búsqueda avanzada:** `SearchPage` y sus componentes usan `--u`, que vale 1 px del mockup a 1440 px y se reduce con la
+**Páginas de categoría:** `/fotografias`, `/flyers`, `/material-musical`, `/revistas` y `/recortes-de-prensa` son una versión
+simple de la búsqueda avanzada (orden, vista y período). Ambas comparten la lógica (`src/hooks/useArchiveBrowser.js`) y la
+estructura (`BrowsePage`). La foto y el personaje de cada una se definen en `src/data/categoryPages.js`.
+
+**Búsqueda avanzada:** `SearchPage`, `CategoryPage` y sus componentes usan `--u`, que vale 1 px del mockup a 1440 px y se reduce con la
 pantalla hasta 1248 px; más abajo los filtros pasan a varias filas.
 - Los filtros viven en la URL (`q`, `tipo`, `subcategoria`, `desde`, `hasta`, `orden`, `vista`, `pagina`), así que una búsqueda se puede compartir.
 - Al entrar se descarga un índice liviano de todos los archivos y se filtra en el navegador (`src/utils/search.js`): responde al
@@ -109,7 +114,7 @@ pantalla hasta 1248 px; más abajo los filtros pasan a varias filas.
 
 ## Pendientes conocidos
 
-- "Mostrar más" no tiene acción: llevará a la página de cada categoría, que falta diseñar.
+- Recortes de prensa no tiene mockup: su foto y su personaje son provisionales.
 - "Iniciar sesión" no tiene lógica; "Ver todo" baja a la sección Fotografías.
 - `huellas-lupa.webp` se recortó del mockup: falta reemplazarlo por la ilustración original.
 - Las tarjetas de colección y de archivo aún no son enlaces.

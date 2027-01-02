@@ -14,14 +14,6 @@ function NavItem({ item, onNavigate }) {
       </button>
     )
   }
-  // Las anclas de la portada no son páginas: no llevan marca de "página activa".
-  if (item.href.includes('#')) {
-    return (
-      <a className="main-nav__link" href={item.href} onClick={onNavigate}>
-        {item.label}
-      </a>
-    )
-  }
   return (
     <NavLink to={item.href} className="main-nav__link" onClick={onNavigate}>
       {item.label}
@@ -61,7 +53,7 @@ export default function MainNav() {
       <div id="main-nav-panel" className={`main-nav__panel${isPanelOpen ? ' is-open' : ''}`}>
         <ul className="main-nav__list" role="list">
           <li>
-            <NavLink to="/" end className="main-nav__link main-nav__link--home" onClick={closePanel}>
+            <NavLink to="/" end className="main-nav__link" onClick={closePanel}>
               Inicio
             </NavLink>
           </li>

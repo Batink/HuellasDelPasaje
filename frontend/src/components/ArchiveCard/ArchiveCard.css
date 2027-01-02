@@ -1,6 +1,6 @@
 /*
  * Los colores los define quien la contiene (ver ArchiveSection.css). También puede ajustar
- * las medidas con las variables --card-* (ver SearchPage.css).
+ * las medidas con las variables --card-* (ver BrowsePage.css).
  */
 .archive-card {
   display: flex;

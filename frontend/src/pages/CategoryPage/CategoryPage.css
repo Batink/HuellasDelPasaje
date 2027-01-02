@@ -1,0 +1,46 @@
+/* --u: 1 px del diseño a 1440 px (ver BrowsePage.css) */
+.category-page__period {
+  display: grid;
+  width: calc(433 * var(--u));
+  min-height: calc(139.5 * var(--u));
+  margin-top: calc(29 * var(--u));
+}
+
+/* Foto a la derecha del título, con el personaje asomado sobre su borde izquierdo */
+.category-banner {
+  --b: var(--u);
+  position: absolute;
+  top: calc(1 * var(--u));
+  right: 0;
+  width: calc(557 * var(--b));
+}
+
+.category-banner__image {
+  width: 100%;
+  height: auto;
+  border-radius: calc(30 * var(--b));
+}
+
+.category-banner__character {
+  position: absolute;
+  top: calc(var(--y) * var(--b));
+  left: calc(var(--x) * var(--b));
+  width: calc(var(--w) * var(--b));
+  max-width: none;
+  height: auto;
+}
+
+/* Compacto: la foto pasa bajo el título. Con el personaje ocupa 677 px del mockup a lo ancho */
+@media (max-width: 78rem) {
+  .category-banner {
+    --b: min(1px, (100vw - 2 * var(--gutter)) / 690);
+    position: relative;
+    top: auto;
+    margin: calc(2.25rem + 4 * var(--b)) 0 calc(1.25rem + 14 * var(--b)) calc(120 * var(--b));
+  }
+
+  .category-page__period {
+    width: auto;
+    max-width: 40rem;
+  }
+}

@@ -1,97 +1,10 @@
-/*
- * Medidas tomadas del mockup, llevadas a 1440 px de ancho. --u vale 1 px a 1440 px y se reduce con la
- * pantalla, así que la página conserva sus proporciones hasta 1248 px. Bajo ese ancho los filtros se
- * acomodan en varias filas y --u vuelve a 1 px para que se puedan leer y pulsar.
- */
-.search-page {
-  --u: min(1px, 100vw / 1440);
-  padding: calc(50 * var(--u)) var(--gutter) calc(75 * var(--u));
-}
-
-/* Cabecera: título, filtros y personaje */
-.search-page__top {
-  position: relative;
-}
-
-.search-page__title {
-  font-size: calc(50 * var(--u));
-  font-weight: var(--fw-black);
-  line-height: 1;
-  text-transform: uppercase;
-}
-
-.search-page__controls {
-  display: flex;
-  gap: calc(15 * var(--u));
-  width: calc(958 * var(--u));
-  margin-top: calc(23.5 * var(--u));
-}
-
-.search-page__back {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: calc(4 * var(--u));
-  width: calc(118 * var(--u));
-  height: calc(39 * var(--u));
-  margin-block: calc(-0.75 * var(--u));
-  padding: 0;
-  border: calc(3 * var(--u)) solid var(--color-red);
-  border-radius: calc(8 * var(--u));
-  background: var(--color-white);
-  color: var(--color-red);
-  font-family: var(--font-graffiti);
-  font-size: calc(21.7 * var(--u));
-  line-height: 1;
-  text-transform: uppercase;
-}
-
-.search-page__back svg {
-  width: calc(18 * var(--u));
-  height: calc(18 * var(--u));
-}
-
-.search-page__back:hover {
-  text-decoration: underline;
-  text-decoration-thickness: 2px;
-}
-
+/* --u: 1 px del diseño a 1440 px (ver BrowsePage.css) */
 .search-page__type {
   width: calc(225.5 * var(--u));
 }
 
 .search-page__collection {
   width: calc(212 * var(--u));
-}
-
-.search-page__sort {
-  width: calc(251 * var(--u));
-}
-
-.search-page__views {
-  display: flex;
-  gap: calc(15 * var(--u));
-}
-
-.search-page__view {
-  position: relative;
-  width: calc(37.5 * var(--u));
-  height: calc(37.5 * var(--u));
-  padding: 0;
-  border: 0;
-  background: none;
-  color: var(--color-red);
-}
-
-.search-page__view[aria-pressed='true']::after {
-  position: absolute;
-  top: calc(100% + 7 * var(--u));
-  right: 0;
-  left: 0;
-  height: calc(3 * var(--u));
-  border-radius: 1em;
-  background: var(--color-red);
-  content: '';
 }
 
 .search-page__panels {
@@ -211,103 +124,13 @@
   height: auto;
 }
 
-/* Resultados */
-.search-page__results {
-  min-height: 24rem;
-  margin: calc(73 * var(--u)) 0 calc(68 * var(--u));
-  scroll-margin-top: calc(var(--h-nav) + 1.5rem);
-}
-
-.search-page__grid {
-  --card-bg: var(--color-ink);
-  --card-text: var(--color-white);
-  display: grid;
-  grid-template-columns: repeat(var(--columns), minmax(0, 1fr));
-}
-
-.search-page__grid--compacta {
-  --columns: 6;
-  --card-radius: calc(24 * var(--u));
-  --card-padding: calc(18 * var(--u)) calc(17.5 * var(--u)) calc(18 * var(--u));
-  --card-title-gap: calc(20 * var(--u));
-  --card-fs-tag: max(0.6875rem, 12 * var(--u));
-  --card-fs-date: max(0.6875rem, 11.5 * var(--u));
-  --card-fw-date: var(--fw-light);
-  --card-fs-title: max(0.75rem, 13.7 * var(--u));
-  gap: calc(20 * var(--u)) calc(10 * var(--u));
-}
-
-/* Con nombres cortos, la tarjeta conserva el alto del mockup (191 x 310 px) */
-.search-page__grid--compacta .archive-card {
-  min-height: calc(310 * var(--u));
-}
-
-/* Si la etiqueta y la fecha completa no caben juntas, la fecha baja */
-.search-page__grid--compacta .archive-card__meta {
-  flex-wrap: wrap;
-}
-
-.search-page__grid--grande {
-  --columns: 4;
-  gap: clamp(0.875rem, 1.69vw, 1.5rem);
-}
-
-.search-page__message {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  gap: var(--space-4);
-  min-height: 24rem;
-  font-size: var(--fs-card-text);
-  text-align: center;
-}
-
-.search-page__retry {
-  padding: 0.3em 0.7em;
-  border: 0;
-  border-radius: var(--radius-sm);
-  background: var(--color-red);
-  color: var(--color-white);
-  font-family: var(--font-graffiti);
-  font-size: var(--fs-more);
-  text-transform: uppercase;
-}
-
-/* Compacto: filtros en varias filas (mismo ancho en que la navbar pasa al botón "Menú") */
 @media (max-width: 78rem) {
-  .search-page {
-    --u: 1px;
-    padding-top: clamp(1.75rem, 4vw, 3rem);
-  }
-
-  .search-page__title {
-    font-size: clamp(1.75rem, 7.6vw, 3.125rem);
-  }
-
-  .search-page__controls {
-    flex-wrap: wrap;
-    width: auto;
-  }
-
   .search-page__panels {
     width: auto;
   }
 
   .search-page__character {
     display: none;
-  }
-
-  .search-page__results {
-    margin-block: 2.5rem;
-  }
-
-  .search-page__grid--compacta {
-    --columns: 3;
-  }
-
-  .search-page__grid--grande {
-    --columns: 2;
   }
 }
 
@@ -317,39 +140,11 @@
   }
 }
 
-/* Teléfono: controles más altos para el dedo; 16 px en el texto evita que iOS amplíe la página */
 @media (max-width: 40rem) {
-  .search-page__controls {
-    display: grid;
-    grid-template-columns: 1fr auto;
-    gap: 0.625rem;
-  }
-
-  .search-page__views {
-    grid-area: 1 / 2;
-    margin-bottom: 0.625rem; /* espacio para el subrayado */
-  }
-
   .search-page__type,
-  .search-page__collection,
-  .search-page__sort {
+  .search-page__collection {
     grid-column: 1 / -1;
     width: auto;
-  }
-
-  .search-page__back,
-  .search-page__view {
-    height: 2.75rem;
-    margin: 0;
-  }
-
-  .search-page__view {
-    width: 2.75rem;
-  }
-
-  .search-page .filter-menu__button {
-    height: 2.75rem;
-    font-size: 1.125rem;
   }
 
   .search-page__search {
@@ -363,19 +158,5 @@
   .search-page__chip,
   .search-page__clear {
     height: 2rem;
-  }
-
-  .search-page__grid--compacta {
-    --columns: 2;
-    --card-padding: 0.75rem;
-    --card-radius: 1.125rem;
-  }
-
-  .search-page__grid--compacta .archive-card {
-    min-height: 0;
-  }
-
-  .search-page__grid--grande {
-    --columns: 1;
   }
 }
