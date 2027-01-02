@@ -2,11 +2,11 @@
 // y el footer como texto.
 export const navItems = [
   { id: 'busqueda-avanzada', label: 'Búsqueda avanzada', href: '/busqueda-avanzada' },
-  { id: 'fotografias', label: 'Fotografías', href: '/#fotografias' },
-  { id: 'flyers', label: 'Flyers', href: '/#flyers' },
-  { id: 'material-musical', label: 'Material Musical', href: '/#material-musical' },
-  { id: 'revistas', label: 'Revistas', href: '/#revistas' },
-  { id: 'recortes-de-prensa', label: 'Recortes de prensa', href: '/#recortes-de-prensa' },
+  { id: 'fotografias', label: 'Fotografías', href: '/fotografias' },
+  { id: 'flyers', label: 'Flyers', href: '/flyers' },
+  { id: 'material-musical', label: 'Material Musical', href: '/material-musical' },
+  { id: 'revistas', label: 'Revistas', href: '/revistas' },
+  { id: 'recortes-de-prensa', label: 'Recortes de prensa', href: '/recortes-de-prensa' },
 ]
 
 export const footerColumns = [

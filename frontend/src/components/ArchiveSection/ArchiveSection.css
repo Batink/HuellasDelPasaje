@@ -53,6 +53,8 @@
 
 .archive-section__more {
   /* 197 x 51 px a 1440 px */
+  display: inline-flex;
+  align-items: center;
   min-height: clamp(2.5rem, 3.54vw, 3.1875rem);
   padding: 0 0.6em;
   border: 0;

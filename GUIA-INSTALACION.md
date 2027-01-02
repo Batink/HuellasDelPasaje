@@ -95,7 +95,7 @@ Las próximas veces basta con este paso, sin `npm install`. Para detenerlos, pul
 - [ ] En el panel, **Content Manager → Archivo** muestra 220 archivos y **Colección** muestra 8.
 - [ ] Al marcar `destacado` en un archivo y pulsar **Publish**, ese archivo pasa al principio de su carrusel al recargar.
 
-**Todavía no funciona, y es normal:** "Mostrar más", "Ver todo" (solo baja a Fotografías), el buscador, "Iniciar sesión" y
+**Todavía no funciona, y es normal:** "Ver todo" (solo baja a Fotografías), "Iniciar sesión" y
 abrir un archivo o una colección. Las 4 colecciones de la portada son fijas.
 
 ## Si algo falla

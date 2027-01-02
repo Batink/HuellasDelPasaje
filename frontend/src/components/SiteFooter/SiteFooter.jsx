@@ -1,3 +1,4 @@
+import { Link } from 'react-router-dom'
 import logoUrl from '../../assets/images/logo-huellas-del-pasaje.svg'
 import characterUrl from '../../assets/images/huellas-apoyado.svg'
 import { footerColumns } from '../../data/navigation.mock.js'
@@ -21,9 +22,9 @@ export default function SiteFooter() {
               <li key={link.id}>
                 {/* TODO: enlazar los que faltan cuando existan sus páginas. */}
                 {link.href ? (
-                  <a className="site-footer__link" href={link.href}>
+                  <Link className="site-footer__link" to={link.href}>
                     {link.label}
-                  </a>
+                  </Link>
                 ) : (
                   link.label
                 )}

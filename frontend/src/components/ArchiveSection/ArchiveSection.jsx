@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
+import { Link } from 'react-router-dom'
 import ArchiveCard from '../ArchiveCard/ArchiveCard.jsx'
 import './ArchiveSection.css'
 
@@ -166,10 +167,9 @@ export default function ArchiveSection({
         <h2 id={titleId} className="archive-section__title">
           {title}
         </h2>
-        {/* TODO: enlazar a la página de la categoría cuando exista. */}
-        <button type="button" className="archive-section__more" aria-label={`Mostrar más: ${title}`}>
+        <Link to={`/${id}`} className="archive-section__more" aria-label={`Mostrar más: ${title}`}>
           Mostrar más
-        </button>
+        </Link>
       </div>
 
       {status === 'ready' && items.length > 0 ? (
