@@ -6,7 +6,8 @@ import ArchiveSection from '../../components/ArchiveSection/ArchiveSection.jsx'
 import heroImageUrl from '../../assets/images/composicion-hero.webp'
 import discoverImageUrl from '../../assets/images/composicion-descubre.webp'
 import { categories } from '../../data/categories.mock.js'
-import { archiveSections } from '../../data/archive.mock.js'
+import { archiveSections } from '../../data/archiveSections.js'
+import { useArchiveCarousel } from '../../hooks/useArchiveCarousel.js'
 
 const HERO_TITLE_LINES = ['Archivo visual', 'de los comienzos', 'del hip hop chileno']
 
@@ -17,6 +18,11 @@ const MARQUEE_ITEMS = [
   { id: 'sans', text: 'Colecciones destacadas', variant: 'sans' },
   { id: 'graffiti', text: 'Colecciones destacadas', variant: 'graffiti' },
 ]
+
+function FeaturedSection(section) {
+  const { retry, loadMore, ...archives } = useArchiveCarousel(section.id)
+  return <ArchiveSection {...section} {...archives} onRetry={retry} onLoadMore={loadMore} />
+}
 
 export default function HomePage() {
   return (
@@ -49,7 +55,7 @@ export default function HomePage() {
       />
 
       {archiveSections.map((section) => (
-        <ArchiveSection key={section.id} {...section} />
+        <FeaturedSection key={section.id} {...section} />
       ))}
     </>
   )

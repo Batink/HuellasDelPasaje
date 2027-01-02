@@ -5,7 +5,7 @@
     "singularName": "archivo",
     "pluralName": "archivos",
     "displayName": "Archivo",
-    "description": "Pieza del archivo histórico: foto, flyer, material musical o revista."
+    "description": "Pieza del archivo histórico: foto, flyer, material musical, revista o recorte de prensa."
   },
   "options": { "draftAndPublish": true },
   "attributes": {
@@ -16,7 +16,9 @@
     "dia_origen": { "type": "integer", "min": 1, "max": 31 },
     "descripcion": { "type": "richtext" },
     "procedencia": { "type": "string" },
-    "imagen": { "type": "media", "multiple": false, "allowedTypes": ["images"] },
+    "lugar": { "type": "string" },
+    "destacado": { "type": "boolean", "default": false },
+    "imagenes": { "type": "media", "multiple": true, "allowedTypes": ["images"] },
     "tipo": {
       "type": "relation",
       "relation": "manyToOne",
