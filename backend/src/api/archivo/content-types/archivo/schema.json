@@ -18,6 +18,7 @@
     "procedencia": { "type": "string" },
     "lugar": { "type": "string" },
     "destacado": { "type": "boolean", "default": false },
+    "notion_id": { "type": "string", "private": true },
     "imagenes": { "type": "media", "multiple": true, "allowedTypes": ["images"] },
     "tipo": {
       "type": "relation",

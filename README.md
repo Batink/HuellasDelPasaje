@@ -12,6 +12,8 @@ Archivo visual de los comienzos del hip hop chileno (1984-2008).
 
 ## Empezar
 
+Para probar el proyecto completo, con los datos, sigue la [guía de instalación](GUIA-INSTALACION.md). Solo el frontend:
+
 ```bash
 cd frontend
 npm install

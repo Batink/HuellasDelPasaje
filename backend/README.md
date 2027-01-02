@@ -34,6 +34,7 @@ El panel se puede ver en español desde el perfil de cada usuario.
 | `procedencia` | Fuente |
 | `lugar` | Lugar de origen; vacío si no se conoce |
 | `destacado` | Si está marcado, sale en la portada antes que los demás de su tipo |
+| `notion_id` | Lo usa el importador para reconocer el archivo; no se edita ni sale en la API |
 | `imagenes` | Una o varias imágenes; la primera es la principal |
 | `tipo` | Un tipo de archivo |
 | `colecciones` | Una o varias colecciones |
@@ -52,10 +53,15 @@ Con el export en `importacion/` (formato "Markdown y CSV", sin descomprimir) y S
 
 ```bash
 npm run import:notion -- "../importacion/export.zip" --revisar   # solo revisa, no guarda
-npm run import:notion -- "../importacion/export.zip"             # importa
+npm run import:notion -- "../importacion/export.zip"             # importa los que faltan
+npm run import:notion -- "../importacion/export.zip" --actualizar # además actualiza los que ya están
 ```
 
-Todo entra como **borrador**. Se puede repetir: los archivos que ya existen (mismo `slug`) se omiten y no se modifican.
+Los archivos nuevos entran como **borrador**. Se puede repetir: los que ya existen se omiten, salvo con `--actualizar`, que
+**reemplaza lo editado en el panel** (nombre, fecha, descripción, procedencia, lugar, tipo y colecciones) por lo que diga
+Notion. No modifica las imágenes ni `destacado`, no borra archivos y vuelve a publicar los que estaban publicados.
+
+La "Subcategoría" de Notion se guarda en `colecciones`, que se crean si faltan.
 
 ## Imágenes livianas
 
@@ -79,6 +85,16 @@ GET /api/archivos?filters[anio_origen][$gte]=1990&filters[anio_origen][$lte]=199
 GET /api/tipos?sort=orden
 GET /api/colecciones?sort=orden&populate=imagen
 ```
+
+## Compartir los datos
+
+Crea un paquete con el contenido y las imágenes, sin los administradores ni las claves. Con Strapi detenido:
+
+```bash
+npm run strapi -- export --no-encrypt --file ../respaldos/huellas-datos
+```
+
+Para cargarlo en otro equipo, ver la [guía de instalación](../GUIA-INSTALACION.md).
 
 ## Archivos que no van al repositorio
 

@@ -1,10 +1,13 @@
-/* Los colores los define la sección que la contiene (ver ArchiveSection.css) */
+/*
+ * Los colores los define quien la contiene (ver ArchiveSection.css). También puede ajustar
+ * las medidas con las variables --card-* (ver SearchPage.css).
+ */
 .archive-card {
   display: flex;
   flex-direction: column;
   height: 100%;
   overflow: hidden;
-  border-radius: var(--radius-lg);
+  border-radius: var(--card-radius, var(--radius-lg));
   box-shadow: var(--shadow);
   background: var(--card-bg);
   color: var(--card-text);
@@ -18,7 +21,7 @@
 }
 
 .archive-card__body {
-  padding: clamp(1.125rem, 1.8vw, 1.625rem);
+  padding: var(--card-padding, clamp(1.125rem, 1.8vw, 1.625rem));
 }
 
 .archive-card__meta {
@@ -33,20 +36,20 @@
   border-radius: var(--radius-xs);
   background: var(--color-red);
   color: var(--color-white);
-  font-size: var(--fs-tag);
+  font-size: var(--card-fs-tag, var(--fs-tag));
   font-weight: var(--fw-black);
   line-height: 1.04;
   text-transform: uppercase;
 }
 
 .archive-card__date {
-  font-size: var(--fs-meta);
-  font-weight: var(--fw-bold);
+  font-size: var(--card-fs-date, var(--fs-meta));
+  font-weight: var(--card-fw-date, var(--fw-bold));
 }
 
 .archive-card__title {
-  margin-top: clamp(1.125rem, 2.1vw, 1.875rem);
-  font-size: var(--fs-card-text);
+  margin-top: var(--card-title-gap, clamp(1.125rem, 2.1vw, 1.875rem));
+  font-size: var(--card-fs-title, var(--fs-card-text));
   font-weight: var(--fw-regular);
   line-height: 1.05;
 }

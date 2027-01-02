@@ -1,7 +1,7 @@
 // Los enlaces sin `href` aún no tienen página: la navbar los muestra como botones sin acción
 // y el footer como texto.
 export const navItems = [
-  { id: 'busqueda-avanzada', label: 'Búsqueda avanzada' },
+  { id: 'busqueda-avanzada', label: 'Búsqueda avanzada', href: '/busqueda-avanzada' },
   { id: 'fotografias', label: 'Fotografías', href: '/#fotografias' },
   { id: 'flyers', label: 'Flyers', href: '/#flyers' },
   { id: 'material-musical', label: 'Material Musical', href: '/#material-musical' },

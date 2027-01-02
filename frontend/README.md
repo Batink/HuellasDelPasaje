@@ -26,12 +26,12 @@ frontend/
 ├── public/fonts/            # .woff2 de Switzer y Graffiti (ver su README)
 └── src/
     ├── main.jsx             # punto de entrada
-    ├── App.jsx              # BrowserRouter + rutas (/ y 404)
+    ├── App.jsx              # BrowserRouter + rutas (/, /busqueda-avanzada y 404)
     ├── layouts/MainLayout/  # skip-link + header + <main> + footer
-    ├── pages/               # HomePage, NotFoundPage
+    ├── pages/               # HomePage, SearchPage, NotFoundPage
     ├── components/          # SiteHeader, MainNav, SearchBox, Hero, MarqueeBand, CategoryGrid,
     │                        # CategoryCard, DiscoverBanner, ArchiveSection, ArchiveCard,
-    │                        # RichText, SiteFooter
+    │                        # RichText, SiteFooter, FilterMenu, PeriodRange, Pager, icons/
     ├── api/                 # consultas a Strapi
     ├── hooks/               # carga de datos para los componentes
     ├── utils/               # funciones auxiliares
@@ -88,6 +88,14 @@ de a 8 (`BATCH_SIZE` en `src/hooks/useArchiveCarousel.js`) a medida que se acerc
 `prefers-reduced-motion` y su texto va en `aria-hidden` (la sección tiene un `h2` accesible oculto). Velocidad:
 `--marquee-duration` (60 s por vuelta por defecto).
 
+**Búsqueda avanzada:** `SearchPage` y sus componentes usan `--u`, que vale 1 px del mockup a 1440 px y se reduce con la
+pantalla hasta 1248 px; más abajo los filtros pasan a varias filas.
+- Los filtros viven en la URL (`q`, `tipo`, `subcategoria`, `desde`, `hasta`, `orden`, `vista`, `pagina`), así que una búsqueda se puede compartir.
+- Al entrar se descarga un índice liviano de todos los archivos y se filtra en el navegador (`src/utils/search.js`): responde al
+  instante e ignora tildes y mayúsculas. Las imágenes se piden solo para la página visible. Con varios miles de archivos
+  convendría pasar el filtrado al backend.
+- El texto se busca en el nombre, la descripción y el lugar.
+
 ## Contenido
 
 - **Tarjetas de archivo:** vienen de Strapi, que debe estar corriendo. Cada carrusel muestra todos los publicados de su tipo:
@@ -102,6 +110,7 @@ de a 8 (`BATCH_SIZE` en `src/hooks/useArchiveCarousel.js`) a medida que se acerc
 ## Pendientes conocidos
 
 - "Mostrar más" no tiene acción: llevará a la página de cada categoría, que falta diseñar.
-- El buscador, "Búsqueda avanzada" e "Iniciar sesión" no tienen lógica; "Ver todo" baja a la sección Fotografías.
+- "Iniciar sesión" no tiene lógica; "Ver todo" baja a la sección Fotografías.
+- `huellas-lupa.webp` se recortó del mockup: falta reemplazarlo por la ilustración original.
 - Las tarjetas de colección y de archivo aún no son enlaces.
 - "Sobre nosotros" y "Preguntas frecuentes" aún no tienen página.
