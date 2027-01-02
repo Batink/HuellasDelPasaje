@@ -26,7 +26,7 @@ frontend/
 ├── public/fonts/            # .woff2 de Switzer y Graffiti (ver su README)
 └── src/
     ├── main.jsx             # punto de entrada
-    ├── App.jsx              # BrowserRouter + rutas (/, /busqueda-avanzada, categorías y 404)
+    ├── App.jsx              # BrowserRouter + rutas (/, /busqueda-avanzada, categorías, colecciones y 404)
     ├── layouts/MainLayout/  # skip-link + header + <main> + footer
     ├── pages/               # HomePage, SearchPage, CategoryPage, NotFoundPage
     ├── components/          # SiteHeader, MainNav, SearchBox, Hero, MarqueeBand, CategoryGrid,
@@ -36,7 +36,7 @@ frontend/
     ├── api/                 # consultas a Strapi
     ├── hooks/               # carga de datos para los componentes
     ├── utils/               # funciones auxiliares
-    ├── data/                # secciones de la portada y datos mock (colecciones, menús y footer)
+    ├── data/                # secciones de la portada, categorías, colecciones y menús
     ├── assets/images/       # logo, ilustraciones y fotos
     └── styles/              # tokens, fuentes, reset y estilos globales
 ```
@@ -93,6 +93,9 @@ de a 8 (`BATCH_SIZE` en `src/hooks/useArchiveCarousel.js`) a medida que se acerc
 simple de la búsqueda avanzada (orden, vista y período). Ambas comparten la lógica (`src/hooks/useArchiveBrowser.js`) y la
 estructura (`BrowsePage`). La foto y el personaje de cada una se definen en `src/data/categoryPages.js`.
 
+**Páginas de colección:** las 4 colecciones destacadas de la portada enlazan a `/colecciones/<slug>`, que usa la misma
+`CategoryPage`. Para sumar otra, agrégala en `src/data/collectionPages.js` con el slug que tiene en Strapi.
+
 **Búsqueda avanzada:** `SearchPage`, `CategoryPage` y sus componentes usan `--u`, que vale 1 px del mockup a 1440 px y se reduce con la
 pantalla hasta 1248 px; más abajo los filtros pasan a varias filas.
 - Los filtros viven en la URL (`q`, `tipo`, `subcategoria`, `desde`, `hasta`, `orden`, `vista`, `pagina`), así que una búsqueda se puede compartir.
@@ -115,7 +118,9 @@ pantalla hasta 1248 px; más abajo los filtros pasan a varias filas.
 ## Pendientes conocidos
 
 - Recortes de prensa no tiene mockup: su foto y su personaje son provisionales.
-- "Iniciar sesión" no tiene lógica; "Ver todo" baja a la sección Fotografías.
+- "Iniciar sesión" no tiene lógica.
 - `huellas-lupa.webp` se recortó del mockup: falta reemplazarlo por la ilustración original.
-- Las tarjetas de colección y de archivo aún no son enlaces.
+- Las tarjetas de archivo aún no son enlaces.
+- Grandes encuentros, Vieja escuela, Conexión internacional y Escena de regiones no tienen página propia (falta su diseño):
+  se ven desde la búsqueda avanzada.
 - "Sobre nosotros" y "Preguntas frecuentes" aún no tienen página.

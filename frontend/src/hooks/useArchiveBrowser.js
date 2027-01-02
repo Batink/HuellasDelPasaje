@@ -14,17 +14,18 @@ function readYear(text, fallback) {
 const readList = (text) => (text ? text.split(',').filter(Boolean) : [])
 
 /**
- * Lógica común de la búsqueda avanzada y las páginas de categoría: filtros, orden, vista y página.
+ * Lógica común de la búsqueda avanzada y las páginas de categoría y colección: filtros, orden, vista y página.
  * Todo vive en la URL: se puede compartir y sobrevive al recargar.
- * Con `fixedType` solo se ven archivos de ese tipo y se ignoran el texto, el tipo y la subcategoría de la URL.
+ * `fixed` ({ type } o { collection }) limita la página a ese tipo o colección e ignora el texto, el tipo
+ * y la subcategoría de la URL.
  */
-export function useArchiveBrowser(fixedType) {
+export function useArchiveBrowser(fixed) {
   const [params, setParams] = useSearchParams()
   const data = useSearchData()
 
-  const query = (!fixedType && params.get('q')) || ''
-  const types = fixedType ?? params.get('tipo') ?? ''
-  const collections = (!fixedType && params.get('subcategoria')) || ''
+  const query = (!fixed && params.get('q')) || ''
+  const types = (fixed ? fixed.type : params.get('tipo')) ?? ''
+  const collections = (fixed ? fixed.collection : params.get('subcategoria')) ?? ''
   const from = readYear(params.get('desde'), FIRST_YEAR)
   const to = Math.max(from, readYear(params.get('hasta'), LAST_YEAR))
   const sort = SORT_OPTIONS.find(({ value }) => value === params.get('orden')) ?? SORT_OPTIONS[0]

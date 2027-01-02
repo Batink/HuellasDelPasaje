@@ -13,12 +13,14 @@
   top: calc(1 * var(--u));
   right: 0;
   width: calc(557 * var(--b));
+  pointer-events: none; /* el personaje no debe bloquear los controles */
 }
 
 .category-banner__image {
   width: 100%;
   height: auto;
-  border-radius: calc(30 * var(--b));
+  /* A la izquierda casi recto: así el personaje tapa las esquinas */
+  border-radius: calc(8 * var(--b)) calc(30 * var(--b)) calc(30 * var(--b)) calc(8 * var(--b));
 }
 
 .category-banner__character {
