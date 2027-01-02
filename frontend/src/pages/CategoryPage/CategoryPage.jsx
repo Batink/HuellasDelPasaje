@@ -4,9 +4,12 @@ import { FIRST_YEAR, LAST_YEAR } from '../../data/browseOptions.js'
 import { useArchiveBrowser } from '../../hooks/useArchiveBrowser.js'
 import './CategoryPage.css'
 
-/** Página de un tipo de archivo: una versión simple de la búsqueda avanzada, solo con orden, vista y período. */
-export default function CategoryPage({ id, title, banner }) {
-  const browser = useArchiveBrowser(id)
+/**
+ * Página de un tipo de archivo (`type`) o de una colección (`collection`): una versión simple de la búsqueda
+ * avanzada, solo con orden, vista y período.
+ */
+export default function CategoryPage({ type, collection, title, banner }) {
+  const browser = useArchiveBrowser({ type, collection })
   const { imageSrc, alt, character } = banner
 
   return (
@@ -16,7 +19,7 @@ export default function CategoryPage({ id, title, banner }) {
       emptyText={
         browser.hasPeriod
           ? 'No hay archivos de esos años. Prueba con un período más amplio.'
-          : 'Aún no hay archivos publicados en esta categoría.'
+          : 'Aún no hay archivos publicados aquí.'
       }
       illustration={
         <div className="category-banner">

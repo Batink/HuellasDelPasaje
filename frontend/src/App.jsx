@@ -5,6 +5,7 @@ import SearchPage from './pages/SearchPage/SearchPage.jsx'
 import CategoryPage from './pages/CategoryPage/CategoryPage.jsx'
 import NotFoundPage from './pages/NotFoundPage/NotFoundPage.jsx'
 import { categoryPages } from './data/categoryPages.js'
+import { collectionPages } from './data/collectionPages.js'
 
 export default function App() {
   return (
@@ -14,8 +15,15 @@ export default function App() {
         <Route element={<MainLayout />}>
           <Route index element={<HomePage />} />
           <Route path="busqueda-avanzada" element={<SearchPage />} />
-          {categoryPages.map((category) => (
-            <Route key={category.id} path={category.id} element={<CategoryPage key={category.id} {...category} />} />
+          {categoryPages.map(({ id, title, banner }) => (
+            <Route key={id} path={id} element={<CategoryPage key={id} type={id} title={title} banner={banner} />} />
+          ))}
+          {collectionPages.map(({ id, title, banner }) => (
+            <Route
+              key={id}
+              path={`colecciones/${id}`}
+              element={<CategoryPage key={id} collection={id} title={title} banner={banner} />}
+            />
           ))}
           <Route path="*" element={<NotFoundPage />} />
         </Route>

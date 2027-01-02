@@ -1,3 +1,14 @@
+.category-card {
+  display: block;
+  border-radius: var(--radius-md);
+}
+
+.category-card:hover .category-card__title {
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 0.2em;
+}
+
 .category-card__title {
   margin-bottom: clamp(0.5rem, 1.6vw, 1.4375rem);
   font-size: var(--fs-title);

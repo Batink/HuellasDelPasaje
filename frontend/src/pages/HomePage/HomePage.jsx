@@ -5,7 +5,7 @@ import DiscoverBanner from '../../components/DiscoverBanner/DiscoverBanner.jsx'
 import ArchiveSection from '../../components/ArchiveSection/ArchiveSection.jsx'
 import heroImageUrl from '../../assets/images/composicion-hero.webp'
 import discoverImageUrl from '../../assets/images/composicion-descubre.webp'
-import { categories } from '../../data/categories.mock.js'
+import { collectionPages } from '../../data/collectionPages.js'
 import { archiveSections } from '../../data/archiveSections.js'
 import { useArchiveCarousel } from '../../hooks/useArchiveCarousel.js'
 
@@ -40,7 +40,7 @@ export default function HomePage() {
           Colecciones destacadas
         </h2>
         <MarqueeBand items={MARQUEE_ITEMS} />
-        <CategoryGrid categories={categories} />
+        <CategoryGrid collections={collectionPages} />
       </section>
 
       {/* TODO: "Ver todo" debe llevar a la página del archivo completo cuando exista. */}
