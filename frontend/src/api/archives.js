@@ -1,4 +1,5 @@
 import { shuffleRotating } from '../utils/rotation.js'
+import { normalizeText } from '../utils/search.js'
 
 const STRAPI_URL = (import.meta.env.VITE_STRAPI_URL ?? 'http://127.0.0.1:1337').replace(/\/$/, '')
 
@@ -27,10 +28,67 @@ function toArchive(entry) {
   }
 }
 
-async function requestArchives(params, signal) {
-  const response = await fetch(`${STRAPI_URL}/api/archivos?${new URLSearchParams(params)}`, { signal })
+async function request(resource, params, signal) {
+  const response = await fetch(`${STRAPI_URL}/api/${resource}?${new URLSearchParams(params)}`, { signal })
   if (!response.ok) throw new Error(`Strapi respondió ${response.status}`)
   return response.json()
+}
+
+const requestArchives = (params, signal) => request('archivos', params, signal)
+
+function toIndexEntry(entry) {
+  return {
+    id: entry.documentId,
+    title: entry.nombre,
+    year: entry.anio_origen,
+    month: entry.mes_origen,
+    day: entry.dia_origen,
+    type: entry.tipo?.slug,
+    collections: entry.colecciones.map(({ slug }) => slug),
+    searchText: normalizeText([entry.nombre, entry.descripcion, entry.lugar].filter(Boolean).join(' ')),
+  }
+}
+
+/** Datos mínimos de todos los archivos, para buscar y filtrar en el navegador. */
+async function fetchArchiveIndex(signal) {
+  const fetchPage = (page) =>
+    requestArchives(
+      {
+        'fields[0]': 'nombre',
+        'fields[1]': 'descripcion',
+        'fields[2]': 'lugar',
+        'fields[3]': 'anio_origen',
+        'fields[4]': 'mes_origen',
+        'fields[5]': 'dia_origen',
+        'populate[tipo][fields][0]': 'slug',
+        'populate[colecciones][fields][0]': 'slug',
+        sort: 'id',
+        'pagination[page]': page,
+        'pagination[pageSize]': 100, // el máximo de Strapi
+      },
+      signal,
+    )
+  const first = await fetchPage(1)
+  const { pageCount } = first.meta.pagination
+  const others = await Promise.all(Array.from({ length: Math.max(0, pageCount - 1) }, (_, i) => fetchPage(i + 2)))
+  return [first, ...others].flatMap(({ data }) => data.map(toIndexEntry))
+}
+
+/** Opciones de un filtro: `{ value, label }`, en el orden definido en Strapi. */
+async function fetchOptions(resource, signal) {
+  const params = { 'fields[0]': 'nombre', 'fields[1]': 'slug', sort: 'orden', 'pagination[pageSize]': 100 }
+  const { data } = await request(resource, params, signal)
+  return data.map(({ nombre, slug }) => ({ value: slug, label: nombre }))
+}
+
+/** Todo lo que necesita la búsqueda avanzada. */
+export async function fetchSearchData(signal) {
+  const [index, types, collections] = await Promise.all([
+    fetchArchiveIndex(signal),
+    fetchOptions('tipos', signal),
+    fetchOptions('colecciones', signal),
+  ])
+  return { index, types, collections }
 }
 
 /**

@@ -1,0 +1,70 @@
+/* --u: 1 px del diseño a 1440 px. La define la página (ver SearchPage.css) */
+.pager {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.pager__arrow {
+  display: grid;
+  place-items: center;
+  width: calc(32.5 * var(--u));
+  height: calc(32.5 * var(--u));
+  padding: 0;
+  border: 0;
+  border-radius: calc(5 * var(--u));
+  background: var(--color-red);
+  color: var(--color-white);
+}
+
+.pager__arrow[aria-disabled='true'] {
+  opacity: 0.4;
+  cursor: default;
+}
+
+.pager__arrow svg {
+  width: calc(15 * var(--u));
+  height: calc(15 * var(--u));
+}
+
+.pager__list {
+  display: flex;
+}
+
+/* El área que se puede pulsar es mayor que el cuadrado visible */
+.pager__page {
+  display: grid;
+  place-items: center;
+  width: calc(20.5 * var(--u));
+  height: calc(32.5 * var(--u));
+  padding: 0;
+  border: 0;
+  background: none;
+}
+
+.pager__page::before {
+  width: calc(9 * var(--u));
+  height: calc(9 * var(--u));
+  background: #b0b0b0;
+  content: '';
+}
+
+.pager__page:hover::before {
+  background: var(--color-ink);
+}
+
+.pager__page[aria-current='page']::before {
+  background: var(--color-red);
+}
+
+@media (pointer: coarse) {
+  .pager__arrow {
+    width: 2.75rem;
+    height: 2.75rem;
+  }
+
+  .pager__page {
+    width: 1.75rem;
+    height: 2.75rem;
+  }
+}
